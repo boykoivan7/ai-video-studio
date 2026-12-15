@@ -1,0 +1,5 @@
+# The projects are independent git repositories with their own history.
+/universal-video-analyzer/
+/video-production-studio/
+
+.DS_Store

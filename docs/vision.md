@@ -1,0 +1,216 @@
+# Vision: Universal Video Analyzer and Video Production Studio
+
+This document describes what the two projects are meant to become, the decisions that shape them, and the roadmap. It is the reference for planning; each project's README describes what exists today.
+
+It lives in the **AI Video Studio workspace** (`Video AI Projects/AI Video Studio/`), next to both repositories:
+
+```
+AI Video Studio/
+├── CLAUDE.md, README.md, docs/      shared workspace repository
+├── universal-video-analyzer/        library engine (UVA)
+└── video-production-studio/         web UI (Library now, Studio later)
+```
+
+## 1. What we are building
+
+One person has a growing library of footage, audio and images on external drives, and produces episodes from it. The system should support three jobs:
+
+1. **Explore the library.** Import folders with any number of subfolders, process the files once, then browse and search them by content (what is said, what is shown, where, when) without starting any production.
+2. **Produce an episode.** Discuss a topic with an AI assistant. The assistant knows what is in the library, picks the right clips, and assembles a timeline that opens in DaVinci Resolve. It can take previous episodes into account, or work on an independent episode.
+3. **Fill the gaps.** When the assistant needs material that does not exist yet, it says so: footage to find, stock to take, audio or video to record. New material enters the library, gets analyzed like everything else, and becomes available to the episode.
+
+## 2. Decisions
+
+Recorded on 2026-12-13. Revisit them only on purpose.
+
+| # | Decision | Consequence |
+|---|---|---|
+| D1 | **Free first.** Use free and local tools wherever possible; use a paid AI subscription only for what cannot be done for free. | All analysis (FFmpeg, Whisper.cpp, vision models, embeddings, search) runs locally. |
+| D2 | **The AI assistant is an existing subscription, not an API.** It may be Claude Code, Cursor, Antigravity or another agent, and it may change. | No LLM API keys and no embedded chat in the app. The app exposes **tools** (MCP server, plus a CLI with JSON output as a fallback) that any agent can use. |
+| D3 | **Spend as few tokens as possible.** | Tools return compact, ranked, paginated results; summaries are precomputed locally; deterministic work is done by code, not by the agent. See section 5. |
+| D4 | **DaVinci Resolve, free version first.** | Integration starts with a timeline file that Resolve imports. Live scripting is a later, optional step. |
+| D5 | **Local web app on localhost.** | One browser UI; a desktop wrapper can come later if needed. |
+| D6 | **Media lives on external HDDs; typically up to about 1,000 source files per episode.** | Sequential, disk-aware processing; fast caches on the internal SSD; the library stays browsable when a drive is unplugged. |
+| D7 | **Two repositories, one user interface.** Universal Video Analyzer (UVA) is the library engine; Video Production Studio (VPS) is the production app and hosts the UI. | Library and Studio are two sections of one app; the backends stay separate and talk through a versioned API. |
+| D8 | **No people/face recognition for now.** If it is added later, it uses free local models only. | Listed under future ideas. |
+| D9 | No symlink following in scans; semantic search comes with visual analysis, not before. | (From iteration 004.) |
+| D10 | **One workspace, separate repositories.** `Video AI Projects/AI Video Studio/` holds the shared documents (this vision, the iteration log, shared `CLAUDE.md`) in its own small git repository; each project inside it is an independent git repository with its own history, remote and pull requests. | Recorded 2026-12-15. Open Claude Code and the editor at the workspace root. One iteration log for all repositories (see `docs/iterations/README.md`). |
+
+## 3. System overview
+
+```
+             ┌──────────────── One UI (localhost web app, VPS repo) ────────────────┐
+             │  Library: sources, processing, browse, search, requests               │
+             │  Studio:  series, episodes, selected clips, timeline preview, export   │
+             └───────────────┬──────────────────────────────────┬────────────────────┘
+                             │ HTTP API                         │ HTTP API
+                 ┌───────────▼────────────┐        ┌────────────▼─────────────┐
+                 │ UVA — library engine   │◄───────┤ VPS — production backend │
+                 │ assets, jobs, analysis,│  API   │ episodes, context, edit  │
+                 │ search, requests       │        │ plans, timeline export   │
+                 └───────────▲────────────┘        └────────────▲─────────────┘
+                             │ MCP tools / CLI --json           │ MCP tools / CLI --json
+                             └───────────────┬──────────────────┘
+                                   ┌─────────┴──────────┐           ┌──────────────────┐
+                                   │ AI agent (user's   │           │ DaVinci Resolve  │
+                                   │ subscription)      │           │ (free)           │
+                                   └────────────────────┘           └────────▲─────────┘
+                                                                               │ timeline file
+                                                          VPS export ──────────┘ (OTIO / FCPXML)
+```
+
+**UVA (this repository)** is headless: background worker, HTTP API, CLI and MCP server. It owns:
+- assets and their analysis;
+- processing jobs;
+- search;
+- asset requests.
+
+**VPS (separate repository)** owns:
+- series and episodes;
+- episode context;
+- edit plans and timeline export;
+- the web UI, including the Library screens, which call the UVA API.
+
+**The AI agent** runs in the user's own tool. It calls UVA and VPS tools, makes creative decisions, and never needs raw media or the databases.
+
+Rules:
+- VPS reads library data only through the UVA API, never through UVA's SQLite file.
+- Anything that adds media (imports, stock, recordings, generated audio) goes through UVA, so it is analyzed and searchable like everything else.
+- Original media files are never modified (non-destructive processing).
+
+## 4. Workflows
+
+### Explore the library
+1. Add a source folder (on an HDD); subfolders are scanned recursively.
+2. UVA processes each asset through a pipeline of stages, for example: metadata → proxy and thumbnails → transcription → shots → visual descriptions → embeddings.
+3. The **Processing** screen shows the stages with their progress, errors and logs, and has retry, cancel and resume. This replaces today's CLI commands (`retry-failed`, `recover-stale`, …).
+4. Browse, filter and search. Results are **clips**: an asset with in/out times. Preview them with the proxy player, transcript and keyframes, even when the source drive is unplugged.
+
+### Produce an episode
+1. Create an episode in a series (or a standalone episode) with a short brief.
+2. In the agent, work on the episode. The agent reads the episode's **context pack**: brief, style, summaries of previous episodes, clips already used.
+3. The agent searches the library through tools, saves chosen clips to the episode, and writes an **edit plan** through a tool that validates it.
+4. VPS turns the plan into a timeline file. The user imports it into Resolve and refines the edit there.
+5. Clips used in the episode are recorded, so later episodes can avoid or deliberately reuse them.
+
+### Fill the gaps
+1. The agent creates an **asset request**: what is needed, its duration and purpose, and the acceptable sources (library, stock, record, generate).
+2. The request appears in the UI. It is fulfilled by:
+   - a better library search;
+   - free stock (with license tracking);
+   - recording new material and dropping it into an **inbox** folder;
+   - later, locally generated audio (voice-over, music).
+3. UVA imports and analyzes the new asset, links it to the request, and the episode can use it.
+
+## 5. Working with a subscription AI agent
+
+### Integration
+- **MCP server** for agents that support it. Claude Code and Cursor do; check each new agent.
+- **CLI with `--json` output** for any agent that can run commands.
+- **Episode workspace folder** with plain-text context files that any agent can read.
+
+### Token economy (D3)
+1. **Heavy work is local and free.** Transcription, shot detection, visual descriptions, embeddings and summaries are computed once by local models and stored. The agent never looks at frames or full transcripts unless it asks for a specific range.
+2. **Compact results by default.** Search returns about 10 ranked clips with IDs, times and one-line descriptions. Details (transcript range, shot list, full description) are separate calls.
+3. **Summaries, not raw data.** Each asset, shot group and episode has a short, locally generated summary. The agent reads summaries first.
+4. **Context packs.** One compact document per episode and series replaces re-reading old conversations: brief, decisions, previous episode summaries, used clips.
+5. **Code does deterministic work.** The agent sends decisions ("clip A 00:12–00:18, then clip B"); tools validate them, compute timecodes and build the timeline. The agent never writes timeline files by hand.
+6. **Stable IDs everywhere,** so the agent can refer to assets and clips without repeating their content.
+
+## 6. Storage and performance (D6)
+
+- **External HDDs** are slow at random access. Process one heavy reader per physical drive at a time, read files sequentially, and do all analysis from a local copy of the audio or proxy where possible.
+- **SSD cache** (`UVA_CACHE_DIR`) for proxies, thumbnails, keyframes, filmstrips and extracted audio. The UI plays proxies (H.264), which also solves HEVC `.MOV` files that browsers cannot play.
+- **Offline drives:** assets on an unplugged drive stay browsable and searchable through the cache; they are marked offline rather than missing. This is already distinguished in the scanner, which does not treat an unavailable root as a move.
+- **Scale:** episodes of up to about 1,000 source files; the library grows to tens of thousands of assets over time. SQLite with FTS5 and a local vector index is expected to be enough; measure before changing.
+- Timeline files reference original paths, so the drive must be connected when Resolve opens the project. Relinking is handled in Resolve.
+
+## 7. Contracts (versioned)
+
+| Object | Owner | Content |
+|---|---|---|
+| Asset | UVA | ID, kind (video/audio/image), source path and drive, provenance (import, stock with license, recording, generated), technical metadata, status per stage |
+| Clip | UVA | asset ID, in/out (ms), reason or score, short description |
+| Transcript | UVA | normalized JSON (schema 1.1 today) |
+| Shot | UVA | asset ID, in/out, keyframe, description, tags, quality scores |
+| Asset request | UVA | description, duration, accepted sources, status, linked assets |
+| Episode / context pack | VPS | brief, series, decisions, summaries, used clips |
+| Edit plan | VPS | tracks of clips (asset ID + in/out), text, music, voice-over, notes |
+| Timeline export | VPS | OTIO or FCPXML generated from the edit plan |
+
+## 8. Local model candidates (to evaluate, D1)
+
+Every choice is to be measured the way iteration 005 measured VAD and DTW: a small benchmark with known answers, judged by worst cases as well as the median.
+
+- **Speech:** Whisper.cpp (in use), with VAD and DTW.
+- **Shot detection:** FFmpeg scene score or PySceneDetect.
+- **Visual descriptions:** small vision-language models running locally on Apple Silicon (for example through Ollama or MLX). Candidates include the Qwen2.5-VL family, Moondream and Florence-2.
+- **Embeddings:**
+  - text: multilingual models that handle Ukrainian, for example the bge-m3 or multilingual-e5 families;
+  - images: CLIP or SigLIP.
+- **Vector index:** a SQLite extension such as sqlite-vec, keeping a single database file.
+- **Quality scores** (blur, shake, exposure) with classic image metrics before any model.
+
+## 9. Roadmap
+
+Phases 1–2 of the original roadmap are complete: a stable core with migrations, backups and logging, and full transcription with search, export, language detection, VAD and DTW. The old phases 3–6 are replaced by the phases below. The ordering puts an end-to-end **thin slice** early (phase 5): it proves the contracts and the Resolve import with transcripts alone, before investing in visual analysis.
+
+### Phase 3 — Service foundation (UVA)
+- [ ] Generalize `Video` into assets of kind video, audio and image, with provenance.
+- [ ] Unified `jobs` table (type, asset, stage, status, progress, attempts, error) replacing per-type status columns.
+- [ ] Background worker that processes a configurable per-asset pipeline, scheduling heavy reads per physical drive.
+- [ ] SSD cache with proxies, thumbnails and filmstrips; offline-drive status.
+- [ ] Inbox (watch) folders for automatic import.
+- [ ] HTTP API v1 (FastAPI): assets, jobs (create, retry, cancel), search, health.
+- [ ] `--json` output for CLI commands.
+
+### Phase 4 — Library UI v1 (VPS repository, Library section)
+- [ ] App shell on localhost talking to the UVA API.
+- [ ] Sources: add folders, scan, drive status.
+- [ ] Processing: stages, progress, errors with messages, retry, cancel, logs by run ID.
+- [ ] Browse and filter; asset view with proxy player, transcript and keyframes.
+- [ ] Transcript search with jump-to-time.
+
+### Phase 5 — Thin slice to DaVinci (both)
+- [ ] UVA MCP server: search clips, get asset, get transcript range.
+- [ ] VPS: episode workspace, edit plan model with a validating tool, OTIO/FCPXML export.
+- [ ] Verify which timeline format the free Resolve imports reliably, and whether its scripting is usable.
+- [ ] First episode assembled by a subscription agent from transcripts only; measure the tokens used.
+
+### Phase 6 — Understanding video (UVA)
+- [ ] Shot detection and keyframes.
+- [ ] Local visual descriptions and tags per shot; quality scores.
+- [ ] Locally generated summaries per asset and shot group.
+- [ ] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots.
+- [ ] Benchmarks for model choices.
+
+### Phase 7 — Studio v1 (VPS)
+- [ ] Series and episodes; context packs; used-clip tracking.
+- [ ] Selects and collections; timeline preview in the UI.
+- [ ] Refinement loop: the agent revises the edit plan; the export is regenerated.
+
+### Phase 8 — Filling gaps (both)
+- [ ] Asset requests created by the agent and shown in the UI.
+- [ ] Free stock providers with license and attribution tracking.
+- [ ] Record requests fulfilled through the inbox folder, with automatic linking.
+- [ ] Locally generated voice-over and music (later; free models only).
+
+### Phase 9 — Production readiness and deeper integration
+- [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
+- [ ] Resource limits, releases and changelog, deployment and recovery documentation.
+
+## 10. Future ideas
+
+- People recognition with user-provided labels, local free models only (D8).
+- Speaker diarization (who speaks when), if a free local model is good enough for Ukrainian.
+- OCR of on-screen text in frames.
+- Automatic chapters and highlight suggestions per asset.
+- Music analysis (tempo, mood) for the soundtrack.
+- A desktop wrapper (for example Tauri) around the localhost app.
+
+## 11. Open questions
+
+- Which agents will actually be used, and does each support MCP well enough? The fallback is the CLI with `--json` output and the workspace files.
+- OTIO or FCPXML for the free Resolve version: decide in phase 5 by testing.
+- Which local vision model gives useful descriptions in reasonable time on this machine: decide in phase 6 with a benchmark.
+- How much SSD space the cache may use; a limit and eviction policy are needed.

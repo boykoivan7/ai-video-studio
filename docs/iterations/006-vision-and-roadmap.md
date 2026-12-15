@@ -1,10 +1,13 @@
 # 006 — Product vision and new roadmap
 
 - **Date:** 2026-12-13
-- **Branch:** `docs/vision-roadmap`
-- **Base:** `c50f34b` (merge of PR #4 into `main`, the end of iteration 005)
-- **Head:** the commit that adds this file
-- **Tests:** unchanged (no code changes)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `docs/vision-roadmap` | `c50f34b` (merge of PR #4 into `main`, the end of iteration 005) → the commit that adds this file | unchanged (no code changes) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

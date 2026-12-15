@@ -1,10 +1,13 @@
 # 007 — Assets and unified jobs (phase 3, part 1)
 
 - **Date:** 2026-12-13
-- **Branch:** `feature/phase-3-service`
-- **Base:** `15e2c0e` (merge of PR #5 into `main`, the end of iteration 006)
-- **Head:** `b4b6c1b`. Code changes are in `a8e5529`, `a5280ad` and `b4b6c1b`; this file is added in a later commit.
-- **Tests:** 354 passed (was 337)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/phase-3-service` | `15e2c0e` (merge of PR #5 into `main`, the end of iteration 006) → `b4b6c1b`. Code changes are in `a8e5529`, `a5280ad` and `b4b6c1b`; this file is added in a later commit. | 354 passed (was 337) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

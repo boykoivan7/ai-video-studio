@@ -1,10 +1,13 @@
 # 004 — Transcript search, subtitle export, progress and cancellation
 
 - **Date:** 2026-12-12
-- **Branch:** `feature/phase-2-transcripts`
-- **Base:** `dcaf444` (merge of PR #2 into `main`, the end of iteration 003)
-- **Head:** the commit that adds this file. Code changes are in `53be3e0`, `c4d77e5` and `469f6a8`.
-- **Tests:** 296 passed (was 239)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/phase-2-transcripts` | `dcaf444` (merge of PR #2 into `main`, the end of iteration 003) → the commit that adds this file. Code changes are in `53be3e0`, `c4d77e5` and `469f6a8`. | 296 passed (was 239) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

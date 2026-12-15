@@ -1,10 +1,13 @@
 # 003 — Complete Phase 1 (logging, error reporting, CLI help)
 
 - **Date:** 2026-12-12
-- **Branch:** `feature/finish-phase-1`
-- **Base:** `9a18f3b` (merge of PR #1 into `main`, the end of iteration 002)
-- **Head:** the commit that adds this file. Code changes are in `236977c`.
-- **Tests:** 239 passed (was 205)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/finish-phase-1` | `9a18f3b` (merge of PR #1 into `main`, the end of iteration 002) → the commit that adds this file. Code changes are in `236977c`. | 239 passed (was 205) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

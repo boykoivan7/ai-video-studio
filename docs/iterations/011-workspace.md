@@ -20,7 +20,7 @@ New folder `Video AI Projects/AI Video Studio/` holds both repositories plus a s
 - `README.md`: what lives here and how to run both projects.
 - `CLAUDE.md`: shared rules — layout, API contract flow, iteration branches, working style, environment, the scratch-database rule.
 - `docs/vision.md`: moved from UVA; adds decision D10 (one workspace, separate repositories).
-- `docs/iterations/`: the single log. Iterations 001–009 were moved here from UVA unchanged; UVA's `010-ui-contract.md` and the UI's `001-app-shell.md` describe the same iteration and were merged into `010-ui-contract-and-app-shell.md`.
+- `docs/iterations/`: the single log. Iterations 001–009 were moved here from UVA unchanged; UVA's `010-ui-contract.md` and the UI's `001-app-shell.md` describe the same iteration and were merged into `010-ui-contract-and-app-shell.md`. Each of 001–009 got a "Repositories" table (UVA only) in place of its Branch/Base/Head/Tests lines, so every file shows which repository changed.
 - `.gitignore`: ignores the two repository folders so the workspace repository never tracks them.
 
 **universal-video-analyzer**

@@ -1,10 +1,13 @@
 # 008 — Worker, pipeline, cache and inbox folders (phase 3, part 2)
 
 - **Date:** 2026-12-13
-- **Branch:** `feature/phase-3-service`
-- **Base:** `bbab64c` (end of iteration 007)
-- **Head:** code in `389103a`; this file is added in a later commit.
-- **Tests:** 385 passed (was 354)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/phase-3-service` | `bbab64c` (end of iteration 007) → code in `389103a`; this file is added in a later commit. | 385 passed (was 354) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

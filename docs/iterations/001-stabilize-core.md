@@ -1,10 +1,13 @@
 # 001 — Stabilize the core
 
 - **Date:** 2026-12-11
-- **Branch:** `feature/stabilize-core`
-- **Base:** `c8cbf28` (`init`, original code)
-- **Head:** `2623ac1` (`stabilize the core`), plus a follow-up commit adding `CLAUDE.md`
-- **Tests:** 183 passed (was 134), coverage 89%
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/stabilize-core` | `c8cbf28` (`init`, original code) → `2623ac1` (`stabilize the core`), plus a follow-up commit adding `CLAUDE.md` | 183 passed (was 134), coverage 89% |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

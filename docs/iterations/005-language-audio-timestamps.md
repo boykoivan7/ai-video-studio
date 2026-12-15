@@ -1,10 +1,13 @@
 # 005 — Language detection, audio options and word timestamps
 
 - **Date:** 2026-12-13
-- **Branch:** `feature/phase-2-audio-language`
-- **Base:** `0093e6f` (merge of PR #3 into `main`, the end of iteration 004)
-- **Head:** the commit that adds this file. Code changes are in `db3d0ab`, `fd84287` and `7106ace`.
-- **Tests:** 337 passed (was 296)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/phase-2-audio-language` | `0093e6f` (merge of PR #3 into `main`, the end of iteration 004) → the commit that adds this file. Code changes are in `db3d0ab`, `fd84287` and `7106ace`. | 337 passed (was 296) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

@@ -1,10 +1,13 @@
 # 009 — HTTP API v1 and JSON output (phase 3, part 3)
 
 - **Date:** 2026-12-15
-- **Branch:** `feature/phase-3-service`
-- **Base:** `50704b8` (end of iteration 008)
-- **Head:** the commit that adds this file. Code is in `4b9fd5b`.
-- **Tests:** 399 passed (was 385)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/phase-3-service` | `50704b8` (end of iteration 008) → the commit that adds this file. Code is in `4b9fd5b`. | 399 passed (was 385) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

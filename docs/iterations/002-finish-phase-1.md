@@ -1,10 +1,13 @@
 # 002 — Finish Phase 1 (backups, dry runs, symlinks)
 
 - **Date:** 2026-12-11
-- **Branch:** `feature/stabilize-core`
-- **Base:** `9204bd1` (end of iteration 001)
-- **Head:** the commit that adds this file. Code changes are in `91af996..94f8609`.
-- **Tests:** 205 passed (was 183)
+
+## Repositories
+| Repository | Branch | Base → Head | Tests |
+|---|---|---|---|
+| universal-video-analyzer | `feature/stabilize-core` | `9204bd1` (end of iteration 001) → the commit that adds this file. Code changes are in `91af996..94f8609`. | 205 passed (was 183) |
+
+Only UVA existed at this point; file paths below are relative to `universal-video-analyzer/`.
 
 ## Summary
 

@@ -50,3 +50,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 009 | 3 | UVA | [HTTP API and JSON](009-api-and-json.md) |
 | 010 | 4.1 | UVA + UI | [UI contract and app shell](010-ui-contract-and-app-shell.md) |
 | 011 | — | workspace | [Workspace](011-workspace.md) |
+| 012 | 4.2 | UVA + UI | [Sources and Processing pages](012-sources-processing.md) |

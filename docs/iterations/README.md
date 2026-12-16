@@ -53,3 +53,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 012 | 4.2 | UVA + UI | [Sources and Processing pages](012-sources-processing.md) |
 | 013 | 4.3 | UVA + UI | [Library and asset pages](013-library.md) |
 | 014 | 4.4 | UVA + UI | [Search page](014-search.md) |
+| 015 | 4 (fix) | UVA | [Jobs stuck in "running" after the worker stopped](015-job-recovery.md) |

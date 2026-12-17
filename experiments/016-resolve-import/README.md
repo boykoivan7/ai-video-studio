@@ -52,3 +52,14 @@ For each file, note:
 7. Still F present for 3 s?
 8. VO on its own audio track at 0:02; camera audio under the clips?
 9. Marker present at 0:00, with its name?
+
+## Results (2026-12-17, DaVinci Resolve 21.2.2, free)
+
+| File | Result |
+|---|---|
+| `uva-016-full-plain-paths.otio` | **Works.** All clips found; order, lengths and in-points correct (D from counter 1, E from 2); B upright; C at normal speed (120 fps plays in real time in a 30 fps timeline); vertical E letterboxed; still F present; camera audio audible; voice-over on its own track from 0:02. |
+| `uva-016-full.otio`, `uva-016-compat.otio` | Imports, but Resolve finds none of the media: it does not resolve `file://` URLs in OTIO. |
+| `uva-016-compat.xml` (FCP7 XML) | Imports, media found (`file://` works here), video correct; audio tracks present but silent: the adapter writes audio clip items without `<sourcetrack>`, and D's and E's audio items are empty. |
+| `uva-016-compat.fcpxml` | Fails: "Unable to find inherited value for key "library". Line 4." The adapter writes no `<library>`/`<event>` wrapper. |
+
+Decision: D11 in `docs/vision.md` — export native OTIO with plain paths.

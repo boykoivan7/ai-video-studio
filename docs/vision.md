@@ -35,6 +35,7 @@ Recorded on 2026-12-13. Revisit them only on purpose.
 | D8 | **No people/face recognition for now.** If it is added later, it uses free local models only. | Listed under future ideas. |
 | D9 | No symlink following in scans; semantic search comes with visual analysis, not before. | (From iteration 004.) |
 | D10 | **One workspace, separate repositories.** `Video AI Projects/AI Video Studio/` holds the shared documents (this vision, the iteration log, shared `CLAUDE.md`) in its own small git repository; each project inside it is an independent git repository with its own history, remote and pull requests. | Recorded 2026-12-15. Open Claude Code and the editor at the workspace root. One iteration log for all repositories (see `docs/iterations/README.md`). |
+| D11 | **Timelines are exported as native OTIO with plain file paths.** | Recorded 2026-12-17 after iteration 016. The free DaVinci Resolve 21.2 imported such a file completely: every clip found, correct order and in-points, 29.97 fps, rotated and 120 fps iPhone footage, a vertical clip with a Cyrillic file name, a still and a separate voice-over track. `file://` URLs in OTIO were not found by Resolve. The OTIO adapters for FCPXML and FCP7 XML were rejected: they cannot write 29.97 or 120 fps sources, the FCPXML lacked the `<library>` Resolve requires, and the FCP7 XML audio had no source tracks, so it was silent. |
 
 ## 3. System overview
 
@@ -136,7 +137,7 @@ Rules:
 | Asset request | UVA | description, duration, accepted sources, status, linked assets |
 | Episode / context pack | VPS | brief, series, decisions, summaries, used clips |
 | Edit plan | VPS | tracks of clips (asset ID + in/out), text, music, voice-over, notes |
-| Timeline export | VPS | OTIO or FCPXML generated from the edit plan |
+| Timeline export | VPS | OTIO with plain file paths, generated from the edit plan (D11) |
 
 ## 8. Local model candidates (to evaluate, D1)
 
@@ -174,7 +175,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 ### Phase 5 — Thin slice to DaVinci (both)
 - [ ] UVA MCP server: search clips, get asset, get transcript range.
 - [ ] VPS: episode workspace, edit plan model with a validating tool, OTIO/FCPXML export.
-- [ ] Verify which timeline format the free Resolve imports reliably, and whether its scripting is usable.
+- [x] Verify which timeline format the free Resolve imports reliably: OTIO with plain paths (D11, iteration 016). Scripting the free Resolve is not tested yet.
 - [ ] First episode assembled by a subscription agent from transcripts only; measure the tokens used.
 
 ### Phase 6 — Understanding video (UVA)
@@ -211,6 +212,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 ## 11. Open questions
 
 - Which agents will actually be used, and does each support MCP well enough? The fallback is the CLI with `--json` output and the workspace files.
-- OTIO or FCPXML for the free Resolve version: decide in phase 5 by testing.
+- ~~OTIO or FCPXML for the free Resolve version~~ — decided: OTIO with plain paths (D11).
+- Whether the free Resolve's scripting is usable (for example to import the timeline without clicks).
 - Which local vision model gives useful descriptions in reasonable time on this machine: decide in phase 6 with a benchmark.
 - How much SSD space the cache may use; a limit and eviction policy are needed.

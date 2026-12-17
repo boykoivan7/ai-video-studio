@@ -55,3 +55,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 014 | 4.4 | UVA + UI | [Search page](014-search.md) |
 | 015 | 4 (fix) | UVA | [Jobs stuck in "running" after the worker stopped](015-job-recovery.md) |
 | 016 | 5.1 | workspace | [Timeline format for the free DaVinci Resolve](016-resolve-import.md) |
+| 017 | 5.2 | UVA | [MCP server for AI agents](017-uva-mcp.md) |

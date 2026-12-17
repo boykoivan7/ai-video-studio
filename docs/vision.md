@@ -173,7 +173,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [ ] Transcript search with jump-to-time.
 
 ### Phase 5 — Thin slice to DaVinci (both)
-- [ ] UVA MCP server: search clips, get asset, get transcript range.
+- [x] UVA MCP server: search clips, get asset, get transcript range (`uva mcp`, iteration 017; works in Codex and Antigravity).
 - [ ] VPS: episode workspace, edit plan model with a validating tool, OTIO/FCPXML export.
 - [x] Verify which timeline format the free Resolve imports reliably: OTIO with plain paths (D11, iteration 016). Scripting the free Resolve is not tested yet.
 - [ ] First episode assembled by a subscription agent from transcripts only; measure the tokens used.
@@ -211,7 +211,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 
 ## 11. Open questions
 
-- Which agents will actually be used, and does each support MCP well enough? The fallback is the CLI with `--json` output and the workspace files.
+- Which agents will actually be used, and does each support MCP well enough? Codex and Antigravity (free tiers) both run `uva mcp` (iteration 017); check each new agent. The fallback is the CLI with `--json` output and the workspace files.
 - ~~OTIO or FCPXML for the free Resolve version~~ — decided: OTIO with plain paths (D11).
 - Whether the free Resolve's scripting is usable (for example to import the timeline without clicks).
 - Which local vision model gives useful descriptions in reasonable time on this machine: decide in phase 6 with a benchmark.

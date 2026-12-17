@@ -56,3 +56,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 015 | 4 (fix) | UVA | [Jobs stuck in "running" after the worker stopped](015-job-recovery.md) |
 | 016 | 5.1 | workspace | [Timeline format for the free DaVinci Resolve](016-resolve-import.md) |
 | 017 | 5.2 | UVA | [MCP server for AI agents](017-uva-mcp.md) |
+| 018 | 5.3 | UVA + VPS | [Studio backend: episodes, edit plans, OTIO export](018-studio-server.md) |

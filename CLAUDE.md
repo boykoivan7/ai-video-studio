@@ -3,8 +3,8 @@
 ## Layout
 
 - `universal-video-analyzer/` (UVA): Python library engine and HTTP API. Its own git repository and `CLAUDE.md` with technical rules.
-- `video-production-studio/`: TypeScript/React web UI. Its own git repository and `CLAUDE.md`.
-- `docs/vision.md`: product direction and decisions D1–D10. Read it before planning; never reverse a recorded decision unless the user asks.
+- `video-production-studio/`: TypeScript/React web UI, plus the Python studio backend in `server/` (episodes, edit plans, OTIO export, `studio mcp`). Its own git repository and `CLAUDE.md`.
+- `docs/vision.md`: product direction and decisions D1–D11. Read it before planning; never reverse a recorded decision unless the user asks.
 - `docs/iterations/`: the single iteration log for all repositories (process in its `README.md`).
 
 This workspace folder is itself a git repository for the shared documents only. Commit shared documents here, and code in the project's own repository.
@@ -24,4 +24,6 @@ This workspace folder is itself a git repository for the shared documents only. 
 
 - UVA: `cd universal-video-analyzer && source activate.sh` (sets paths this machine needs; plain pip fails without it).
 - UI: `cd video-production-studio && . ~/.nvm/nvm.sh && nvm use` (Node 24; the machine default is older).
+- Studio backend: `cd video-production-studio/server && source activate.sh`.
+- Dev library for agents and the UI (not the real catalog): `source universal-video-analyzer/data/dev/env.sh`, then `uva serve`.
 - Never run UVA commands that write to `universal-video-analyzer/data/analyzer.db` during manual testing; export a scratch `UVA_DATABASE_URL` on its own line and verify it with `uva status` first (details in UVA's `CLAUDE.md`).

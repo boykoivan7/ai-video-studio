@@ -36,6 +36,7 @@ Recorded on 2026-12-13. Revisit them only on purpose.
 | D9 | No symlink following in scans; semantic search comes with visual analysis, not before. | (From iteration 004.) |
 | D10 | **One workspace, separate repositories.** `Video AI Projects/AI Video Studio/` holds the shared documents (this vision, the iteration log, shared `CLAUDE.md`) in its own small git repository; each project inside it is an independent git repository with its own history, remote and pull requests. | Recorded 2026-12-15. Open Claude Code and the editor at the workspace root. One iteration log for all repositories (see `docs/iterations/README.md`). |
 | D11 | **Timelines are exported as native OTIO with plain file paths.** | Recorded 2026-12-17 after iteration 016. The free DaVinci Resolve 21.2 imported such a file completely: every clip found, correct order and in-points, 29.97 fps, rotated and 120 fps iPhone footage, a vertical clip with a Cyrillic file name, a still and a separate voice-over track. `file://` URLs in OTIO were not found by Resolve. The OTIO adapters for FCPXML and FCP7 XML were rejected: they cannot write 29.97 or 120 fps sources, the FCPXML lacked the `<library>` Resolve requires, and the FCP7 XML audio had no source tracks, so it was silent. |
+| D12 | **Shot descriptions come from Qwen2.5-VL 3B** (Q4_K_M with its Q8 projector, about 2.6 GB) **run by llama.cpp's `llama-server`.** | Recorded 2026-12-18 after iteration 021 on the Apple M1 with 8 GB. It gave the most detailed, accurate descriptions and followed the requested format; 13 s per keyframe (median, under heavy swap), about 2.8 GB of memory. SmolVLM2 2.2B was faster (5 s) but thin and ignored the format; Gemma 3 4B was as good but 92 s per keyframe here; Moondream2 does not run in this llama-server. All small models invent text (place names, airlines) when asked for signs, so prompts must not ask for it and descriptions' text is unreliable. |
 
 ## 3. System overview
 
@@ -145,7 +146,7 @@ Every choice is to be measured the way iteration 005 measured VAD and DTW: a sma
 
 - **Speech:** Whisper.cpp (in use), with VAD and DTW.
 - **Shot detection:** FFmpeg scene score (chosen in iteration 020; no extra dependency).
-- **Visual descriptions:** small vision-language models running locally on Apple Silicon (for example through Ollama or MLX). Candidates include the Qwen2.5-VL family, Moondream and Florence-2.
+- **Visual descriptions:** Qwen2.5-VL 3B through llama.cpp (D12, iteration 021). Benchmarked against SmolVLM2 2.2B, Gemma 3 4B and Moondream2.
 - **Embeddings:**
   - text: multilingual models that handle Ukrainian, for example the bge-m3 or multilingual-e5 families;
   - images: CLIP or SigLIP.
@@ -183,7 +184,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [ ] Local visual descriptions and tags per shot; quality scores.
 - [ ] Locally generated summaries per asset and shot group.
 - [ ] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots.
-- [ ] Benchmarks for model choices.
+- [x] Benchmarks for model choices: vision model (iteration 021). Embedding models still to measure.
 
 ### Phase 7 — Studio v1 (VPS)
 - [ ] Series and episodes; context packs; used-clip tracking.

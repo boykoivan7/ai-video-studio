@@ -58,3 +58,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 017 | 5.2 | UVA | [MCP server for AI agents](017-uva-mcp.md) |
 | 018 | 5.3 | UVA + VPS | [Studio backend: episodes, edit plans, OTIO export](018-studio-server.md) |
 | 019 | 5.4 | UVA + VPS | [First episode built by an agent](019-first-episode.md) |
+| 020 | 6.1 | UVA + UI | [Shots, keyframes and quality](020-shots.md) |

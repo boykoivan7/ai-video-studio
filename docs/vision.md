@@ -144,7 +144,7 @@ Rules:
 Every choice is to be measured the way iteration 005 measured VAD and DTW: a small benchmark with known answers, judged by worst cases as well as the median.
 
 - **Speech:** Whisper.cpp (in use), with VAD and DTW.
-- **Shot detection:** FFmpeg scene score or PySceneDetect.
+- **Shot detection:** FFmpeg scene score (chosen in iteration 020; no extra dependency).
 - **Visual descriptions:** small vision-language models running locally on Apple Silicon (for example through Ollama or MLX). Candidates include the Qwen2.5-VL family, Moondream and Florence-2.
 - **Embeddings:**
   - text: multilingual models that handle Ukrainian, for example the bge-m3 or multilingual-e5 families;
@@ -179,7 +179,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] First episode assembled by a subscription agent from transcripts only; measure the tokens used (iteration 019: Codex and Antigravity; about 4–4.5k tokens of tool definitions and results per episode).
 
 ### Phase 6 — Understanding video (UVA)
-- [ ] Shot detection and keyframes.
+- [x] Shot detection and keyframes (iteration 020: FFmpeg scene detection on the proxy; long takes split into parts of at most 8 s).
 - [ ] Local visual descriptions and tags per shot; quality scores.
 - [ ] Locally generated summaries per asset and shot group.
 - [ ] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots.

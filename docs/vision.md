@@ -148,10 +148,10 @@ Every choice is to be measured the way iteration 005 measured VAD and DTW: a sma
 - **Speech:** Whisper.cpp (in use), with VAD and DTW.
 - **Shot detection:** FFmpeg scene score (chosen in iteration 020; no extra dependency).
 - **Visual descriptions:** Qwen2.5-VL 3B through llama.cpp (D12, iteration 021). Benchmarked against SmolVLM2 2.2B, Gemma 3 4B and Moondream2.
-- **Embeddings:**
-  - text: multilingual models that handle Ukrainian, for example the bge-m3 or multilingual-e5 families;
-  - images: CLIP or SigLIP.
-- **Vector index:** a SQLite extension such as sqlite-vec, keeping a single database file.
+- **Embeddings** (iteration 026, int8 ONNX without PyTorch):
+  - text: multilingual-e5-small, for speech and shot descriptions;
+  - images: CLIP B/32 frames, searched with multilingual CLIP text (Ukrainian queries land in the image space). CLIP L/14 groups alternatives and scores aesthetics (024).
+- **Vector index:** none yet. Vectors are float16 columns in the catalog, compared with numpy on each query (10–20 ms for the dev library). A SQLite extension such as sqlite-vec when libraries grow to hundreds of thousands of moments.
 - **Quality scores:** classic measures first (iteration 022: phase-correlation movement and shake, Laplacian sharpness, brightness, loudness with numpy); then an aesthetic model on CLIP, calibrated on the user's own 👍/👎 ratings.
 
 ## 9. Roadmap
@@ -186,8 +186,8 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [ ] Locally generated summaries per asset and shot group.
 - [ ] Aesthetic score (CLIP-based) and the user's 👍/👎 ratings of keyframes, to measure which signals match the user's taste.
 - [x] Best take: each shot ranked among its alternatives with reasons (steadiness first; the user's comparisons outweigh signals); shown to the agent and in the UI; plan warnings for worse takes (iteration 025).
-- [ ] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots.
-- [x] Benchmarks for model choices: vision model (iteration 021). Embedding models still to measure.
+- [x] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots (iteration 026).
+- [x] Benchmarks for model choices: vision model (iteration 021). Embedding models checked on nine queries only (026); a benchmark with known answers is still to do.
 
 ### Phase 7 — Studio v1 (VPS)
 - [ ] Series and episodes; context packs; used-clip tracking.

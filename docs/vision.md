@@ -181,7 +181,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 
 ### Phase 6 — Understanding video (UVA)
 - [x] Shot detection and keyframes (iteration 020: FFmpeg scene detection on the proxy; iteration 022: long takes split where the camera turns to something new).
-- [ ] Local visual descriptions and tags per shot; quality scores (technical profile per second done in iteration 022: movement, shake, sharpness, brightness, loudness).
+- [x] Local visual descriptions and tags per shot (iteration 023, Qwen2.5-VL 3B) and photos; technical quality profile per second (iteration 022: movement, shake, sharpness, brightness, loudness).
 - [ ] Locally generated summaries per asset and shot group.
 - [ ] Aesthetic score (CLIP-based) and the user's 👍/👎 ratings of keyframes, to measure which signals match the user's taste.
 - [ ] Best take: one quality score from all signals; an agent tool for the best moments; plan warnings for weak parts.

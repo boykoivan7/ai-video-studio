@@ -35,7 +35,7 @@ One log for the whole workspace. Each file describes one iteration: what it set 
 
 ## Index
 
-Read the files in order for the full history, or only the last one for the latest changes. Iterations 001–009 changed only UVA, so file paths in them are relative to `universal-video-analyzer/`.
+A new chat starts from `../status.md`, not from these files; open a log only when the status or the task points to it. Iterations 001–009 changed only UVA, so file paths in them are relative to `universal-video-analyzer/`.
 
 | # | Phase | Repositories | Iteration |
 |---|---|---|---|
@@ -64,3 +64,5 @@ Read the files in order for the full history, or only the last one for the lates
 | 023 | 6.4 | UVA + UI | [Shot and photo descriptions by the local vision model](023-describe.md) |
 | 024 | 6.5 | UVA + UI | [The user's taste: ratings, comparisons of alternatives, aesthetic models](024-taste.md) |
 | 025 | 6.6 | UVA + VPS | [Best take among alternatives; alternatives by place](025-best-take.md) |
+| 026 | 6.7 | UVA + UI | [Search by meaning: speech and shots, in any language](026-semantic-search.md) |
+| 027 | 6.8 | UVA + UI | [Summaries: what each file shows and what is said](027-summaries.md) |

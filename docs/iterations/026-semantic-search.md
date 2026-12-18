@@ -85,4 +85,5 @@ Exact words always count. These are rough; they are constants in `catalog/semant
 - The thresholds rest on nine queries; a small benchmark with known answers should replace them as the library grows.
 - Every query compares all vectors with numpy. Fine for thousands of moments; a vector index (sqlite-vec) when it gets slow.
 - Photos have no shots, so search by meaning does not find them yet (neither by picture nor by their description).
+- **Found by the user after the iteration:** "міст" finds nothing while "червоний міст" finds the bridge. One Ukrainian word is ambiguous for the models: "міст" is also the genitive plural of "місто", so both CLIP and E5 rank the night city first ("багато міст" gives the same shots). Short Ukrainian queries against English descriptions score 0.77–0.80 for nearly every shot. Planned fix, deferred by the user: translate queries locally to English (Opus-MT uk→en) and search with both (`docs/vision.md`, phase 6).
 - Next per the agreed order: locally generated summaries per asset and shot group.

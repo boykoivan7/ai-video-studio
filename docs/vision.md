@@ -187,6 +187,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [ ] Aesthetic score (CLIP-based) and the user's 👍/👎 ratings of keyframes, to measure which signals match the user's taste.
 - [x] Best take: each shot ranked among its alternatives with reasons (steadiness first; the user's comparisons outweigh signals); shown to the agent and in the UI; plan warnings for worse takes (iteration 025).
 - [x] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots (iteration 026).
+- [ ] Translate queries to English locally before search by meaning (Opus-MT uk→en, ONNX), searching with both the original and the translation. Found after 026: one Ukrainian word is often ambiguous or weak for the small models. "Міст" reads as "cities" (the genitive of "місто") and finds the night city, while "червоний міст", "мостик" or "bridge" find the bridge. English descriptions against short Ukrainian queries score 0.77–0.80 for nearly every shot, while "bridge" scores 0.85 against 0.80. bge-m3 (about 570 MB) is the alternative for descriptions only.
 - [x] Benchmarks for model choices: vision model (iteration 021). Embedding models checked on nine queries only (026); a benchmark with known answers is still to do.
 
 ### Phase 7 — Studio v1 (VPS)

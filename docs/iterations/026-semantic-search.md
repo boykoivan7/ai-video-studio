@@ -84,5 +84,5 @@ Exact words always count. These are rough; they are constants in `catalog/semant
 
 - The thresholds rest on nine queries; a small benchmark with known answers should replace them as the library grows.
 - Every query compares all vectors with numpy. Fine for thousands of moments; a vector index (sqlite-vec) when it gets slow.
-- Photos have no shots yet, so they are found only by their description through the asset, not by picture.
+- Photos have no shots, so search by meaning does not find them yet (neither by picture nor by their description).
 - Next per the agreed order: locally generated summaries per asset and shot group.

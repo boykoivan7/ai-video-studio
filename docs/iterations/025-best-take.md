@@ -6,8 +6,8 @@
 ## Repositories
 | Repository | Branch | Base → Head | Tests |
 |---|---|---|---|
-| universal-video-analyzer | iteration-025-best-take (from `iteration-024-taste`) | 4733931 → 89a82ee | 489 passed (was 477) |
-| video-production-studio | iteration-025-best-take (from `iteration-024-taste`) | fd61586 → bff9da9 | UI 45 (was 44); server 30 (was 29) |
+| universal-video-analyzer | iteration-025-best-take (from `iteration-024-taste`) | 4733931 → 952e8ac | 491 passed (was 477) |
+| video-production-studio | iteration-025-best-take (from `iteration-024-taste`) | fd61586 → 700111e | UI 45 (was 44); server 30 (was 29) |
 | AI Video Studio (workspace) | main | c40fc74 → this commit | — |
 
 ## Summary
@@ -51,6 +51,21 @@ Speech excluded as before (D13).
 **Workspace**
 - `docs/vision.md`: D13 restated with the new rule; the best-take item ticked.
 
+## Different views (after the user's check)
+
+The user's next pair was the airport seen from outside at night against someone walking with a suitcase in the terminal. These are not alternatives, yet CLIP rated them 0.83, above true alternatives such as two phones filming the same view (0.77) and IMG_8685/8686 (0.82). They are also the same place by GPS.
+
+Colour histograms and frame structure were measured on the known pairs:
+- Structure fails with a moving camera.
+- Colours would separate this pair (0.30 against 0.38–0.97 for true pairs), but they would also drop the user's own case: the same view hours apart under a different sky.
+
+So the user decides instead. The Taste page has "↑ Different views":
+- the result is stored as comparison value 2 (`taste.DIFFERENT`);
+- the pair is never offered again and is not linked as alternatives in groups or in the best take;
+- it does not count in rankings.
+
+The marks are data to tune thresholds later.
+
 ## Contract changes (API, schemas)
 
 - `Shot.take`; `AssetDetail.latitude`, `AssetDetail.longitude`; migration 0014.
@@ -76,4 +91,5 @@ Speech excluded as before (D13).
 - The weights rest on 8 decisions (024); `uva taste` should be re-run as comparisons grow, and the weights adjusted.
 - Transitive grouping can join a broad group, for example the night take-off with the arrival at the airport, when the steps between them are each alike enough.
 - Photos are not ranked yet (no shots); their EXIF GPS is not read.
+- Thresholds for alternatives (CLIP 0.75, the occasion rules) should be re-checked against the user's "different views" marks once there are some.
 - Next per the agreed order (026): semantic search over transcripts and shot descriptions, multilingual (Ukrainian queries), and image search with CLIP B/32 and its multilingual text model.

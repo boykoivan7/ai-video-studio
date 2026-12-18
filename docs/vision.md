@@ -151,7 +151,7 @@ Every choice is to be measured the way iteration 005 measured VAD and DTW: a sma
   - text: multilingual models that handle Ukrainian, for example the bge-m3 or multilingual-e5 families;
   - images: CLIP or SigLIP.
 - **Vector index:** a SQLite extension such as sqlite-vec, keeping a single database file.
-- **Quality scores** (blur, shake, exposure) with classic image metrics before any model.
+- **Quality scores:** classic measures first (iteration 022: phase-correlation movement and shake, Laplacian sharpness, brightness, loudness with numpy); then an aesthetic model on CLIP, calibrated on the user's own 👍/👎 ratings.
 
 ## 9. Roadmap
 
@@ -180,9 +180,11 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] First episode assembled by a subscription agent from transcripts only; measure the tokens used (iteration 019: Codex and Antigravity; about 4–4.5k tokens of tool definitions and results per episode).
 
 ### Phase 6 — Understanding video (UVA)
-- [x] Shot detection and keyframes (iteration 020: FFmpeg scene detection on the proxy; long takes split into parts of at most 8 s).
-- [ ] Local visual descriptions and tags per shot; quality scores.
+- [x] Shot detection and keyframes (iteration 020: FFmpeg scene detection on the proxy; iteration 022: long takes split where the camera turns to something new).
+- [ ] Local visual descriptions and tags per shot; quality scores (technical profile per second done in iteration 022: movement, shake, sharpness, brightness, loudness).
 - [ ] Locally generated summaries per asset and shot group.
+- [ ] Aesthetic score (CLIP-based) and the user's 👍/👎 ratings of keyframes, to measure which signals match the user's taste.
+- [ ] Best take: one quality score from all signals; an agent tool for the best moments; plan warnings for weak parts.
 - [ ] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots.
 - [x] Benchmarks for model choices: vision model (iteration 021). Embedding models still to measure.
 

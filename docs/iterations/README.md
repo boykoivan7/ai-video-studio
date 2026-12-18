@@ -60,3 +60,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 019 | 5.4 | UVA + VPS | [First episode built by an agent](019-first-episode.md) |
 | 020 | 6.1 | UVA + UI | [Shots, keyframes and quality](020-shots.md) |
 | 021 | 6.2 | workspace | [Choosing a local vision model](021-vision-models.md) |
+| 022 | 6.3 | UVA + VPS | [Technical profile per second; shots split where the view changes](022-profile.md) |

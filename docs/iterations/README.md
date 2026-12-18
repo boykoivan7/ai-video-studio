@@ -62,3 +62,4 @@ Read the files in order for the full history, or only the last one for the lates
 | 021 | 6.2 | workspace | [Choosing a local vision model](021-vision-models.md) |
 | 022 | 6.3 | UVA + VPS | [Technical profile per second; shots split where the view changes](022-profile.md) |
 | 023 | 6.4 | UVA + UI | [Shot and photo descriptions by the local vision model](023-describe.md) |
+| 024 | 6.5 | UVA + UI | [The user's taste: ratings, comparisons of alternatives, aesthetic models](024-taste.md) |

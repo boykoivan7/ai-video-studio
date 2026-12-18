@@ -183,7 +183,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 ### Phase 6 — Understanding video (UVA)
 - [x] Shot detection and keyframes (iteration 020: FFmpeg scene detection on the proxy; iteration 022: long takes split where the camera turns to something new).
 - [x] Local visual descriptions and tags per shot (iteration 023, Qwen2.5-VL 3B) and photos; technical quality profile per second (iteration 022: movement, shake, sharpness, brightness, loudness).
-- [ ] Locally generated summaries per asset and shot group.
+- [x] Locally generated summaries per asset: what is seen and what is said (iteration 027, Qwen2.5-VL 3B as text). Per shot group or occasion: still to do.
 - [ ] Aesthetic score (CLIP-based) and the user's 👍/👎 ratings of keyframes, to measure which signals match the user's taste.
 - [x] Best take: each shot ranked among its alternatives with reasons (steadiness first; the user's comparisons outweigh signals); shown to the agent and in the UI; plan warnings for worse takes (iteration 025).
 - [x] Multilingual text and image embeddings; hybrid search (keyword + semantic) over transcripts and shots (iteration 026).

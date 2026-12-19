@@ -67,3 +67,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 026 | 6.7 | UVA + UI | [Search by meaning: speech and shots, in any language](026-semantic-search.md) |
 | 027 | 6.8 | UVA + UI | [Summaries: what each file shows and what is said](027-summaries.md) |
 | 028 | 7.1 | VPS | [Studio series, context packs and HTTP API](028-studio-api.md) |
+| 029 | 7.2 | VPS + UI | [Studio series and episode pages](029-studio-pages.md) |

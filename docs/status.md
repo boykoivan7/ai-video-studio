@@ -2,15 +2,15 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-19, after iteration 030.
-- **Done:** phases 1–6. Phase 7 is in progress. Phase 6 leftovers are listed under "Open items".
-- **Next:** phase 7, Studio v1. Next iteration number: **031**.
+- **Updated:** 2026-12-19, after iteration 031.
+- **Done:** phases 1–7. Phase 6 leftovers are listed under "Open items".
+- **Next:** phase 8, Filling gaps. Next iteration number: **032**.
 
 ## Where things are
 
 | What | State |
 |---|---|
-| Branches | Iterations 020–027 are merged into `main` in both code repositories. VPS branch `iteration-030-collections` continues from 029 and includes 028–030. The workspace 030 branch continues from workspace 029. User preference: chain each iteration from its predecessor and merge the final phase branch. Start 031 from `iteration-030-collections`. |
+| Branches | Iterations 020–027 are merged into `main` in both code repositories. VPS branch `iteration-031-timeline` continues from `iteration-030-collections` and includes 028–031. The workspace 031 branch continues from workspace 030. User preference: chain each iteration from its predecessor and merge the final phase branch. |
 | UVA | Library engine: assets, jobs pipeline (metadata, proxy, audio, thumbnails, shots, describe, summary, transcription), HTTP API, `uva mcp`. 513 tests. |
 | VPS UI | Pages: Sources, Processing, Library, Asset, Search, Taste (`/rate`), Studio (`/studio`) with series, episode and collection pages. Search results can be saved to collections. 57 UI tests. |
 | VPS `server/` | Studio backend: file-backed series, episodes, collections and plans; OTIO export (D11); `studio mcp`; HTTP API (`studio serve`, port 8766). Selects are validated through UVA and paginated. The server suite has 34 tests. |
@@ -30,18 +30,15 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: 7 — Studio v1
+## Next phase: 8 — Filling gaps
 
-From `vision.md` section 9 (workflow in section 4, "Produce an episode"; token rules in section 5). Iteration 028 completed the file-backed series/context foundation and Studio HTTP API on VPS `main` ancestry.
-- Series and episodes; context packs; used-clip tracking.
-- Selects and collections; timeline preview in the UI.
-- Refinement loop: the agent revises the edit plan; the export is regenerated.
+From `vision.md` section 9. Phase 7 is complete on the chained branch `iteration-031-timeline` in `video-production-studio` and the workspace docs branch.
+- Agent-created asset requests shown in the UI.
+- Free stock providers with license and attribution tracking.
+- Fulfill recording requests through an inbox folder and link the new media automatically.
+- Keep locally generated voice-over and music for a later phase.
 
-Starting points for iteration 031:
-- iteration log 030 (collections API, UI, and MCP tools);
-- `video-production-studio/server/README.md` (Studio API contract and setup).
-
-Iteration 030 continues the API and UI work from 028–029. Collections can now hold validated source ranges, saved from Search and managed in Studio. The next iteration is timeline preview and the edit-plan refinement/export loop.
+Start iteration 032 by proposing a short iteration plan before implementation. Read the latest log, `docs/iterations/031-timeline-preview.md`, and `video-production-studio/server/README.md`. Code changes should continue from `iteration-031-timeline` so each phase iteration retains the previous work.
 
 ## Open items (not in phase 7)
 

@@ -191,9 +191,9 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Benchmarks for model choices: vision model (iteration 021). Embedding models checked on nine queries only (026); a benchmark with known answers is still to do.
 
 ### Phase 7 — Studio v1 (VPS)
-- [ ] Series and episodes; context packs; used-clip tracking.
-- [ ] Selects and collections; timeline preview in the UI.
-- [ ] Refinement loop: the agent revises the edit plan; the export is regenerated.
+- [x] Series and episodes; context packs; used-clip tracking.
+- [x] Selects and collections; timeline preview in the UI.
+- [x] Refinement loop: the agent revises the edit plan; the export is regenerated.
 
 ### Phase 8 — Filling gaps (both)
 - [ ] Asset requests created by the agent and shown in the UI.

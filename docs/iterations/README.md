@@ -76,3 +76,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 035 | 7.8 | VPS + UI | [Refinement from the UI: notes, plan versions, keyframes](035-refinement.md) |
 | 036 | 8.1 | UVA + UI types | [Projects in the library](036-uva-projects.md) |
 | 037 | 8.2 | VPS + UVA | [Studio episodes and collections in projects](037-studio-projects.md) |
+| 038 | 8.3 | UI + VPS + UVA | [The UI in a project](038-ui-projects.md) |

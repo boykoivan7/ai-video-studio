@@ -78,3 +78,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 037 | 8.2 | VPS + UVA | [Studio episodes and collections in projects](037-studio-projects.md) |
 | 038 | 8.3 | UI + VPS + UVA | [The UI in a project](038-ui-projects.md) |
 | 039 | 8.4 | UI + UVA + VPS | [All work in projects](039-project-only.md) |
+| 040 | 8.5 | UVA + VPS + UI | [Removing projects and folders](040-removal.md) |

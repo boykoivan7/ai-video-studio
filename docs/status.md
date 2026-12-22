@@ -4,7 +4,7 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 - **Updated:** 2026-12-22, after iteration 041 (phase 8 complete).
 - **Done:** phases 1–8. Phases 1–7 are merged into `main`; phase 8 (036–041) waits on its branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** with the user's go-ahead, merge phase 8 into `main`; then phase 9, Filling gaps. Next iteration number: **042**.
+- **Next:** the user merges phase 8 into `main` themselves; then phase 9, Library organization (D16). Next iteration number: **042**.
 
 ## Where things are
 
@@ -30,19 +30,24 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: 9 — Filling gaps
+## Next phase: 9 — Library organization
 
 Phase 8 (Projects, vision D14) is complete: all work happens in a project; a project's folders are its sources; Library and Search can also look at the series' footage and the whole library to add files; removing a folder or project removes the files nothing needs (never the originals); the agent works in a project and sees the series' style and the pacing of earlier episodes. Logs: 036–041 (`docs/iterations/041-agent-run.md` has the latest agent run and its cost).
 
-First, with the user's go-ahead, merge phase 8 into `main` (see Branches). Then start phase 9 from `main`.
+The user merges phase 8 into `main` (see Branches) and starts phase 9 from `main`; check `git log main` first.
 
-Phase 9 from `vision.md` (section 4 "Fill the gaps", roadmap section 9), now per project:
-- The agent creates **asset requests** for an episode in a project (what is needed, duration, purpose, acceptable sources: library, stock, record, generate); the project's pages show them.
-- **Free stock** providers with license and attribution tracking (the asset's provenance `source=stock` with license details already exists in UVA's model).
-- **Recording** requests fulfilled through an inbox folder of the project, with automatic linking of the new file to the request (UVA has watched sources; in a project, an inbox is a folder).
-- Locally generated voice-over and music later (free models only).
+After phase 8 the user asked for (decisions D15, D16, roadmap reordered on 2026-12-22):
+- **Select many files** in Library and give them shared **tags** or a note; add them to or remove them from the project at once. Tags belong to the file (not a project); the agent sees them.
+- **Place for every clip** where GPS exists (13 of 24 dev files have it; UVA stores `latitude`/`longitude`, shown today only as coordinates on the asset page, not to the agent): offline reverse geocoding with `reverse_geocoder` (approved by the user); approximate place for files without GPS from files filmed nearby in time.
+- **No virtual folders** (a file would sit in one folder; tags cover several groups): browse the project's real subfolders, and saved filters.
+- Later, phase 10: a chat panel in the app through `codex exec` (D15), as an alternative to the agents' own apps, which stay supported. Phase 11 is Filling gaps (asset requests, free stock, recording inbox), phase 12 production readiness.
 
-Read `vision.md` sections 2 (D14), 4 ("Fill the gaps") and 9, `docs/iterations/041-agent-run.md` and `039-project-only.md`, and `video-production-studio/server/README.md`. Propose a short iteration plan before implementation; new technology (a stock provider's API) needs the user's choice: ask which free providers (for example Pexels, Pixabay) and whether their API keys are acceptable under decision D1/D2 (keys for stock are not LLM keys).
+Proposed iterations (confirm with the user):
+1. **042 Selection and tags:** UVA user tags (model, migration, API, filter and search, MCP output and `list_assets(tag=)`); UI multi-select with Shift-range and "select all matching", a bulk bar (tags, note, add to or remove from the project).
+2. **043 Places:** reverse geocoding as a job or at metadata time (place name, region, country), approximate places from neighbours in time, filter and search by place, place on cards and to the agent, set a place by hand for selected files.
+3. **044 Folders and saved filters:** the project's real subfolder tree in Library; saved filters per project.
+
+Read `vision.md` sections 2 (D14–D16) and 9, `docs/iterations/041-agent-run.md`, `039-project-only.md`, UVA's `catalog/queries.py` (`list_assets`) and `mcp_server.py`, and the UI's `pages/library/`. Keep MCP output compact (D3): tags and place add a few words per line.
 
 Running servers: the last chat left `uva serve` (dev library) and `studio serve` running from its own session; restart them if they are gone.
 

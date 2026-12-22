@@ -39,6 +39,8 @@ Recorded on 2026-12-13. Revisit them only on purpose.
 | D12 | **Shot descriptions come from Qwen2.5-VL 3B** (Q4_K_M with its Q8 projector, about 2.6 GB) **run by llama.cpp's `llama-server`.** | Recorded 2026-12-18 after iteration 021 on the Apple M1 with 8 GB. It gave the most detailed, accurate descriptions and followed the requested format; 13 s per keyframe (median, under heavy swap), about 2.8 GB of memory. SmolVLM2 2.2B was faster (5 s) but thin and ignored the format; Gemma 3 4B was as good but 92 s per keyframe here; Moondream2 does not run in this llama-server. All small models invent text (place names, airlines) when asked for signs, so prompts must not ask for it and descriptions' text is unreliable. |
 | D13 | **Quality decides only between alternatives; speech is decided by its content.** | Recorded 2026-12-18 in iteration 024 with the user. Most takes are fine, so the question is which of several takes of the same view to use, not good versus bad. Shots are compared (by the user, and later by the best-take score) only with alternatives: similar views (CLIP), from the same video, filmed within minutes, at the same place (GPS) the same day, or without a location within two hours (iteration 025). Shots with speech are not judged by looks: what is said decides, and looks only break ties between takes of the same words. |
 | D14 | **One library, work in projects.** A **project** is one trip or topic (for example a country) or an independent video; it bounds the material an episode works with. A **series** is a show such as the travel blog: shared style and the history of footage used in any of its episodes. | Recorded 2026-12-22 with the user, before phase 8. The library stays one: every file is analyzed once, and the user's ratings stay together. A project's material is defined by folders (new files in them join automatically), single files added by hand, or "footage used in series X" (for an intro of moments from many episodes). A file may belong to several projects. UVA stores the project bounds, because agents search through UVA; search in the UI and through the tools covers the open project by default and the whole library only on purpose, and a file found there can be added to the project. Episodes and collections belong to a project; a project may belong to a series; a project without a series is an independent video. The UI opens in a project (`/p/<project>/…`, so two projects are two tabs). Existing series and standalone episodes migrate to projects. **Refined in iteration 039 with the user: all work happens in a project.** Outside one there are only the projects and their series. A project's folders are its sources: a new folder is scanned, and its Folders page shows each folder's drive and scan. Library, Search, Studio, Taste and Processing work on the project; Library and Search can also look at the footage the project's series used and at the whole library, where a file is added to the project with one click. Travel episodes from different countries are different projects in one series: the series gives the style, the earlier episodes and their footage. A source no project needs is not kept (removal: iteration 040). |
+| D15 | **A chat in the app is an optional alternative, through the subscription's own CLI.** | Recorded 2026-12-22 with the user; refines D2's "no embedded chat". A later phase may add a chat panel that runs the agent's non-interactive CLI (`codex exec`, Codex first) with the same MCP tools and the user's subscription, never an API key. Talking to the agent in its own app (Codex, Antigravity, Claude Code) stays fully supported. |
+| D16 | **User tags, places and library organization.** | Recorded 2026-12-22 with the user. The user tags files (one or many at once); tags belong to the file, not a project, are filterable and searchable, and the agent sees them. Places come from GPS through offline reverse geocoding (`reverse_geocoder`, GeoNames cities; approved), shown on cards, filterable and visible to the agent; files without GPS may take the place of files filmed nearby in time, marked as approximate. No virtual folders: the project's real subfolders and saved filters organize the library. |
 
 ## 3. System overview
 
@@ -204,13 +206,23 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Removing a project or folder removes its files from the library unless another project or an episode needs them (040).
 - [x] The agent sees the pacing of earlier episodes (chosen reference episodes were dropped with the user); an agent run through a project, including an intro from the series' footage (041).
 
-### Phase 9 — Filling gaps (both)
+### Phase 9 — Library organization (both, D16)
+- [ ] Select many files in Library (checkbox, Shift-range, all matching the filter) and act on them: add or remove user tags, a note, add to or remove from the project.
+- [ ] User tags on files: filter, search, shown to the agent (`list_assets(tag=…)`, `get_asset`).
+- [ ] Places from GPS (offline reverse geocoding); place on cards, filter and search; agent sees it; approximate place for files without GPS from files filmed nearby in time; set a place by hand for selected files.
+- [ ] Library browses the project's real subfolders; saved filters.
+
+### Phase 10 — Chat in the app (VPS, D15)
+- [ ] Spike: run `codex exec` with the uva and studio MCP servers from the studio backend; stream the answer; resume a conversation.
+- [ ] A chat panel on the episode page (project and episode known), with tool permissions limited to our MCP servers. The agents' own apps remain the main way.
+
+### Phase 11 — Filling gaps (both)
 - [ ] Asset requests created by the agent for a project and shown in the UI.
 - [ ] Free stock providers with license and attribution tracking.
 - [ ] Record requests fulfilled through the inbox folder, with automatic linking to the request and its project.
 - [ ] Locally generated voice-over and music (later; free models only).
 
-### Phase 10 — Production readiness and deeper integration
+### Phase 12 — Production readiness and deeper integration
 - [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
 

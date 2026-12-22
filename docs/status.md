@@ -2,16 +2,16 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-22, after the projects decision (D14).
+- **Updated:** 2026-12-22, after iteration 036.
 - **Done:** phases 1–7, merged into `main` in all three repositories. Phase 6 leftovers are listed under "Open items".
-- **Next:** phase 8, Projects (D14), then phase 9, Filling gaps. Next iteration number: **036**.
+- **Next:** phase 8, Projects (D14): 036 done, next **037** (Studio projects); then phase 9, Filling gaps.
 
 ## Where things are
 
 | What | State |
 |---|---|
-| Branches | Phase 7 (iterations 028–035) is merged into `main` in UVA, VPS and the workspace. Start each phase 8 iteration from `main` and chain the next one from it; merge the final phase branch. The workspace `AGENTS.md` (a Codex copy of `CLAUDE.md`) is untracked: decide whether to commit it and add `AGENTS.md` files to the code repositories. |
-| UVA | Library engine: assets, jobs pipeline (metadata, proxy, audio, thumbnails, shots, describe, summary, transcription), HTTP API, `uva mcp`. 515 tests. MCP `find_moments` leaves out weak matches; asset tools take a file name (034). |
+| Branches | Phase 7 is merged into `main` everywhere. Phase 8: `iteration-036-uva-projects` in UVA, VPS and the workspace (from `main`); chain 037 from it and merge the final phase branch. The workspace `AGENTS.md` (a Codex copy of `CLAUDE.md`) is untracked: decide whether to commit it and add `AGENTS.md` files to the code repositories. |
+| UVA | Library engine: assets, jobs pipeline (metadata, proxy, audio, thumbnails, shots, describe, summary, transcription), HTTP API, `uva mcp`. 526 tests. Projects (036): bounds by folders and files; `project` on `/assets`, `/search`, `/moments`, `/jobs`, the MCP tools and the CLI (`uva projects`). Dev library has projects "Test trip" and "Samples". |
 | VPS UI | Pages: Sources, Processing, Library, Asset, Search, Taste (`/rate`), Studio (`/studio`) with series, episode and collection pages. Search results can be saved to collections. The episode page has plan versions, notes for the agent and keyframes. 60 UI tests. |
 | VPS `server/` | Studio backend: file-backed series, episodes, collections and plans; OTIO export (D11); `studio mcp`; HTTP API (`studio serve`, port 8766). Selects are validated through UVA and paginated. Errors are 404/422/503; series plans warn about repeated footage. Its OpenAPI schema (`server/docs/openapi.json`) generates the UI's Studio types (`npm run studio:types`). `studio mcp` has 11 tools (4,956 characters of definitions). Plans are versioned; the user's notes reach the agent in `get_episode`. The server suite has 50 tests. |
 | Agents | Codex and Antigravity (free tiers) use `uva mcp` and `studio mcp`. |
@@ -42,13 +42,13 @@ The model:
 - **UI** opens in a project (`/p/<project>/…`, two projects are two tabs); Sources, Processing, Library, Search and Studio are narrowed to it; "Whole library" is a separate mode that can add a file to the project.
 - **Agent:** `get_episode` includes the project; UVA's search tools take `project`; the whole library only on purpose.
 
-Proposed iterations (confirm with the user before starting):
-1. **036 UVA projects:** model, migration, API and CLI; bounds by folders and files; `project` filter on search, browse and MCP tools; `docs/openapi.json` and the UI's `npm run api:types`.
-2. **037 Studio projects:** episodes and collections under a project, series optional; migrate existing series and standalone episodes; `studio mcp` and the Studio API.
+Iterations:
+1. **036 UVA projects — done** (`docs/iterations/036-uva-projects.md`).
+2. **037 Studio projects (next):** episodes and collections under a project, series optional; migrate existing series and standalone episodes; `studio mcp` and the Studio API.
 3. **038 UI in a project:** project picker and `/p/<project>/…` routes; narrowed pages; "Whole library" with "add to project".
 4. **039 Series footage as bounds and an agent run:** the intro case; measure tool cost as in 033. Open design point: used-footage history lives in Studio, so either Studio syncs used ranges into the UVA project, or such a project is a list of asset ranges.
 
-Read `docs/iterations/035-refinement.md`, `docs/iterations/033-agent-run.md` (how an agent run is measured), `video-production-studio/server/README.md`, and vision D14. UVA's `README.md` still lists the old phase numbers in its roadmap: update them in 036.
+Read `docs/iterations/036-uva-projects.md`, `docs/iterations/035-refinement.md`, `docs/iterations/033-agent-run.md` (how an agent run is measured), `video-production-studio/server/README.md`, and vision D14. For 037: Studio should store a project reference that UVA resolves (name or ID; a rename in UVA keeps the ID), check it through UVA's `/projects/{project}` as selects are checked today, and pass it to the agent in `get_episode` so it can call UVA's tools with `project=`.
 
 Phase 9 (Filling gaps) follows: asset requests per project, free stock with licenses, recording through the inbox, generated audio later. Not yet tried end to end: the user writes notes in the episode page and an agent addresses them (035).
 

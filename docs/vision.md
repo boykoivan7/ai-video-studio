@@ -38,6 +38,7 @@ Recorded on 2026-12-13. Revisit them only on purpose.
 | D11 | **Timelines are exported as native OTIO with plain file paths.** | Recorded 2026-12-17 after iteration 016. The free DaVinci Resolve 21.2 imported such a file completely: every clip found, correct order and in-points, 29.97 fps, rotated and 120 fps iPhone footage, a vertical clip with a Cyrillic file name, a still and a separate voice-over track. `file://` URLs in OTIO were not found by Resolve. The OTIO adapters for FCPXML and FCP7 XML were rejected: they cannot write 29.97 or 120 fps sources, the FCPXML lacked the `<library>` Resolve requires, and the FCP7 XML audio had no source tracks, so it was silent. |
 | D12 | **Shot descriptions come from Qwen2.5-VL 3B** (Q4_K_M with its Q8 projector, about 2.6 GB) **run by llama.cpp's `llama-server`.** | Recorded 2026-12-18 after iteration 021 on the Apple M1 with 8 GB. It gave the most detailed, accurate descriptions and followed the requested format; 13 s per keyframe (median, under heavy swap), about 2.8 GB of memory. SmolVLM2 2.2B was faster (5 s) but thin and ignored the format; Gemma 3 4B was as good but 92 s per keyframe here; Moondream2 does not run in this llama-server. All small models invent text (place names, airlines) when asked for signs, so prompts must not ask for it and descriptions' text is unreliable. |
 | D13 | **Quality decides only between alternatives; speech is decided by its content.** | Recorded 2026-12-18 in iteration 024 with the user. Most takes are fine, so the question is which of several takes of the same view to use, not good versus bad. Shots are compared (by the user, and later by the best-take score) only with alternatives: similar views (CLIP), from the same video, filmed within minutes, at the same place (GPS) the same day, or without a location within two hours (iteration 025). Shots with speech are not judged by looks: what is said decides, and looks only break ties between takes of the same words. |
+| D14 | **One library, work in projects.** A **project** is one trip or topic (for example a country) or an independent video; it bounds the material an episode works with. A **series** is a show such as the travel blog: shared style and the history of footage used in any of its episodes. | Recorded 2026-12-22 with the user, before phase 8. The library stays one: every file is analyzed once, and the user's ratings stay together. A project's material is defined by folders (new files in them join automatically), single files added by hand, or "footage used in series X" (for an intro of moments from many episodes). A file may belong to several projects. UVA stores the project bounds, because agents search through UVA; search in the UI and through the tools covers the open project by default and the whole library only on purpose, and a file found there can be added to the project. Episodes and collections belong to a project; a project may belong to a series; a project without a series is an independent video. The UI opens in a project (`/p/<project>/…`, so two projects are two tabs) and narrows Sources, Processing, Library, Search and Studio to it; "Whole library" is a separate mode. Existing series and standalone episodes migrate to projects. |
 
 ## 3. System overview
 
@@ -90,11 +91,12 @@ Rules:
 4. Browse, filter and search. Results are **clips**: an asset with in/out times. Preview them with the proxy player, transcript and keyframes, even when the source drive is unplugged.
 
 ### Produce an episode
-1. Create an episode in a series (or a standalone episode) with a short brief.
-2. In the agent, work on the episode. The agent reads the episode's **context pack**: brief, style, summaries of previous episodes, clips already used.
-3. The agent searches the library through tools, saves chosen clips to the episode, and writes an **edit plan** through a tool that validates it.
-4. VPS turns the plan into a timeline file. The user imports it into Resolve and refines the edit there.
-5. Clips used in the episode are recorded, so later episodes can avoid or deliberately reuse them.
+1. Open or create a **project** (one trip, topic or independent video, D14) and set its material: folders, single files, or footage already used in a series. Link it to a series (for example the travel blog) to share its style and history.
+2. Create an episode in the project with a short brief.
+3. In the agent, work on the episode. The agent reads the episode's **context pack**: brief, style, the project's bounds, summaries of previous episodes, clips already used.
+4. The agent searches the project's material through tools (the whole library only on purpose), saves chosen clips to the project's collections, and writes an **edit plan** through a tool that validates it.
+5. VPS turns the plan into a timeline file. The user imports it into Resolve and refines the edit there.
+6. Clips used in the episode are recorded, so later episodes can avoid or deliberately reuse them.
 
 ### Fill the gaps
 1. The agent creates an **asset request**: what is needed, its duration and purpose, and the acceptable sources (library, stock, record, generate).
@@ -195,13 +197,19 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Selects and collections; timeline preview in the UI.
 - [x] Refinement loop: the agent revises the edit plan; the export is regenerated.
 
-### Phase 8 — Filling gaps (both)
-- [ ] Asset requests created by the agent and shown in the UI.
+### Phase 8 — Projects (both, D14)
+- [ ] UVA: projects with bounds (folders, files, footage used in a series); search, browse and MCP tools scoped to a project.
+- [ ] Studio: episodes and collections belong to a project; a project may belong to a series; existing series and standalone episodes migrate.
+- [ ] UI: open a project (`/p/<project>/…`); Library, Search, Processing and Studio narrowed to it; a "Whole library" mode that adds files to the project.
+- [ ] A project made of footage used in a series (an intro from many episodes); an agent run through a project.
+
+### Phase 9 — Filling gaps (both)
+- [ ] Asset requests created by the agent for a project and shown in the UI.
 - [ ] Free stock providers with license and attribution tracking.
-- [ ] Record requests fulfilled through the inbox folder, with automatic linking.
+- [ ] Record requests fulfilled through the inbox folder, with automatic linking to the request and its project.
 - [ ] Locally generated voice-over and music (later; free models only).
 
-### Phase 9 — Production readiness and deeper integration
+### Phase 10 — Production readiness and deeper integration
 - [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
 

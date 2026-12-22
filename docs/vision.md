@@ -198,12 +198,11 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Refinement loop: the agent revises the edit plan; the export is regenerated.
 
 ### Phase 8 — Projects (both, D14)
-- [ ] UVA: projects with bounds (folders, files, footage used in a series); search, browse and MCP tools scoped to a project.
-- [ ] Studio: episodes and collections belong to a project; a project may belong to a series; existing series and standalone episodes migrate.
-- [ ] UI: open a project (`/p/<project>/…`); Library, Search, Processing and Studio narrowed to it; a "Whole library" mode that adds files to the project.
-- [x] Work only in projects: folders are sources, the whole library and the series' footage are places to add files from (iterations 038–039).
-- [ ] Removing a project or folder removes its files from the library unless another project needs them (040).
-- [ ] Reference episodes of a series for the agent; an agent run through a project (041).
+- [x] UVA: projects bounded by folders and files; search, browse and MCP tools scoped to a project (036).
+- [x] Studio: episodes and collections belong to a project; a project may belong to a series; existing data migrated (037).
+- [x] Work only in projects: folders are sources, the whole library and the series' footage are places to add files from (038–039).
+- [x] Removing a project or folder removes its files from the library unless another project or an episode needs them (040).
+- [x] The agent sees the pacing of earlier episodes (chosen reference episodes were dropped with the user); an agent run through a project, including an intro from the series' footage (041).
 
 ### Phase 9 — Filling gaps (both)
 - [ ] Asset requests created by the agent for a project and shown in the UI.

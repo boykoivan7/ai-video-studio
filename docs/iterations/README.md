@@ -70,3 +70,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 029 | 7.2 | VPS + UI | [Studio series and episode pages](029-studio-pages.md) |
 | 030 | 7.3 | VPS + UI | [Studio collections and selects](030-collections.md) |
 | 031 | 7.4 | VPS + UI | [Timeline preview and plan refinement](031-timeline-preview.md) |
+| 032 | 7.5 | VPS | [Studio API hardening: error codes, repeats, generated types](032-studio-hardening.md) |

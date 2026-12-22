@@ -39,7 +39,7 @@ The model:
 - **Project** = one trip, topic or independent video. Its bounds: folders (new files join automatically), single files, or "footage used in series X". A file may be in several projects. UVA stores the bounds, because agents search through UVA.
 - **Series** = a show (the blog): style and the history of used footage. A project may belong to one; a project without a series is an independent video.
 - **Episodes and collections** belong to a project. Collections are picks inside a project, not a way to bound material.
-- **UI** opens in a project (`/p/<project>/…`, two projects are two tabs); Sources, Processing, Library, Search and Studio are narrowed to it; "Whole library" is a separate mode that can add a file to the project.
+- **UI**: all work happens in a project (`/p/<project>/…`, two projects are two tabs); outside one there are only the projects and series. A project's folders are its sources. Library and Search also look at the series' footage and the whole library, to add files to the project (039).
 - **Agent:** `get_episode` includes the project; UVA's search tools take `project`; the whole library only on purpose.
 
 Iterations:

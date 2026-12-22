@@ -66,3 +66,11 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 025 | 6.6 | UVA + VPS | [Best take among alternatives; alternatives by place](025-best-take.md) |
 | 026 | 6.7 | UVA + UI | [Search by meaning: speech and shots, in any language](026-semantic-search.md) |
 | 027 | 6.8 | UVA + UI | [Summaries: what each file shows and what is said](027-summaries.md) |
+| 028 | 7.1 | VPS | [Studio series, context packs and HTTP API](028-studio-api.md) |
+| 029 | 7.2 | VPS + UI | [Studio series and episode pages](029-studio-pages.md) |
+| 030 | 7.3 | VPS + UI | [Studio collections and selects](030-collections.md) |
+| 031 | 7.4 | VPS + UI | [Timeline preview and plan refinement](031-timeline-preview.md) |
+| 032 | 7.5 | VPS | [Studio API hardening: error codes, repeats, generated types](032-studio-hardening.md) |
+| 033 | 7.6 | VPS | [A series built by an agent; smaller studio tools](033-agent-run.md) |
+| 034 | 7.7 | UVA | [Compact library search for agents](034-uva-tools.md) |
+| 035 | 7.8 | VPS + UI | [Refinement from the UI: notes, plan versions, keyframes](035-refinement.md) |

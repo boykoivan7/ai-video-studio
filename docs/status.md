@@ -4,13 +4,13 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 - **Updated:** 2026-12-22, after iteration 041 (phase 8 complete).
 - **Done:** phases 1–8. Phases 1–7 are merged into `main`; phase 8 (036–041) waits on its branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** the user merges phase 8 into `main` themselves; then phase 9, Library organization (D16, D18). Next iteration number: **042**.
+- **Next:** the user merges phase 8 into `main` themselves; then phase 9, Library organization (D16, D18). 042 (Whisper medium for the dev library) is done; next iteration number: **043**.
 
 ## Where things are
 
 | What | State |
 |---|---|
-| Branches | Phase 8 is chained on branches: VPS and workspace `iteration-036-uva-projects` → `037-studio-projects` → `038-ui-projects` → `039-project-only` → `040-removal` → `041-references` (final); UVA ends at `iteration-040-removal` (unchanged in 041). Merge VPS and workspace `iteration-041-references` and UVA `iteration-040-removal` into `main`. The workspace `AGENTS.md` (a Codex copy of `CLAUDE.md`) is untracked: decide whether to commit it and add `AGENTS.md` files to the code repositories. |
+| Branches | Phase 8 is chained on branches: VPS and workspace `iteration-036-uva-projects` → `037-studio-projects` → `038-ui-projects` → `039-project-only` → `040-removal` → `041-references` (final); UVA ends at `iteration-040-removal` (unchanged in 041). Merge VPS `iteration-041-references`, and UVA and workspace `iteration-042-whisper-medium` (042 continues from them; it only changed UVA and docs) into `main`. The workspace `AGENTS.md` (a Codex copy of `CLAUDE.md`) is untracked: decide whether to commit it and add `AGENTS.md` files to the code repositories. |
 | UVA | Library engine: assets, jobs pipeline (metadata, proxy, audio, thumbnails, shots, describe, summary, transcription), HTTP API, `uva mcp`. 536 tests. Removal of projects and folders forgets the files no project needs (040). Projects (036): bounds by folders and files; `project` on `/assets`, `/stats`, `/search`, `/moments`, `/jobs`, `/jobs/summary`, the MCP tools and the CLI (`uva projects`); an asset's detail lists its projects (038). Dev library projects: "Test trip", "Samples", and those migrated from studio data ("Японія" in the series "Японія", "Японія за 30 секунд", "Tokyo teaser", "Resolve check 018"). |
 | VPS UI | All work in projects (039): `/projects` lists projects and series; `/p/<project>/…` has Library and Search (this project, series footage, whole library with "+ Add"), Studio, Taste, Processing and Folders (folders are sources, with drive and scan state; removing a folder or the project after a preview). Series page edits the style; the episode page shows earlier episodes' pacing (041). 69 UI tests. |
 | VPS `server/` | Studio backend: projects (037: the studio keeps each UVA project's series; episodes and collections belong to a project; `/projects` endpoints; `studio migrate-projects`, run on the real `server/data/episodes` in 039 with a backup in `server/data/episodes-backup-20261222-before-projects`), file-backed series, episodes, collections and plans; OTIO export (D11); `studio mcp`; HTTP API (`studio serve`, port 8766). Selects are validated through UVA and paginated. Errors are 404/422/503; series plans warn about repeated footage. Its OpenAPI schema (`server/docs/openapi.json`) generates the UI's Studio types (`npm run studio:types`). `studio mcp` has 11 tools (5,143 characters of definitions); `create_episode` and `create_collection` take a project, `get_episode` gives the project ID for the uva tools, the series ID, and the pacing of the latest five earlier episodes (041). Plans are versioned; the user's notes reach the agent in `get_episode`. Removal keeps files plans and collections use and moves a deleted project's episodes to `_trash/` (040). The server suite has 64 tests. |
@@ -23,7 +23,7 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 - Studio pages also need `studio serve` from `video-production-studio/server` (port 8766), run alongside `uva serve` and the UI. For manual tests export a scratch `STUDIO_EPISODES_DIR` first. Note that `data/dev/env.sh` changes into the UVA folder.
 - After changing UVA code, restart `uva serve`: an old worker fails jobs of new types.
 - Installed models (`universal-video-analyzer/data/models/`, not in git):
-  - Whisper small and medium, with Silero VAD;
+  - Whisper small and medium, with Silero VAD; medium is the default, also for the dev library (`data/dev/env.sh`, 042);
   - `vision/qwen25vl3b` (descriptions and summaries, through llama-server);
   - `aesthetic/` (CLIP B/32 and L/14 with LAION heads);
   - `text/` (multilingual E5 small, multilingual CLIP text).
@@ -46,10 +46,11 @@ After phase 8 the user asked for (decisions D15–D18, roadmap reordered on 2026
 - Phase 11: a chat panel in the app through `codex exec` (D15), as an alternative to the agents' own apps, which stay supported. Phase 12 is Filling gaps (asset requests, free stock, recording inbox), phase 13 production readiness.
 
 Proposed iterations (confirm with the user):
-1. **042 Analysis levels:** the pipeline queues only quick stages by default; "Analyze fully" per project (UVA API, CLI, a button in Folders) queues the heavy stages with higher priority and puts the project in full mode, so later files get them too; opening a project starts nothing. Show per project how much is quickly and fully analyzed. Measure the stage times on real-length footage first (dev clips are ~10 s).
-2. **043 Selection, tags and series material:** UVA user tags (model, migration, API, filter and search, MCP output and `list_assets(tag=)`); UI multi-select with Shift-range and "select all matching", a bulk bar (tags, note, add to or remove from the project); the "Series material" source with a project filter.
-3. **044 Places:** reverse geocoding (place, region, country), approximate places from neighbours in time, filter and search by place, place on cards and to the agent, set a place by hand for selected files.
-4. **045 Folders and saved filters:** the project's real subfolder tree in Library; saved filters per project.
+0. **042 Whisper medium — done** (`docs/iterations/042-whisper-medium.md`): the dev library uses medium, its 23 files were transcribed again, and search indexes only the newest transcript of a file.
+1. **043 Analysis levels:** the pipeline queues only quick stages by default; "Analyze fully" per project (UVA API, CLI, a button in Folders) queues the heavy stages with higher priority and puts the project in full mode, so later files get them too; opening a project starts nothing. Show per project how much is quickly and fully analyzed. Measure the stage times on real-length footage first (dev clips are ~10 s).
+2. **044 Selection, tags and series material:** UVA user tags (model, migration, API, filter and search, MCP output and `list_assets(tag=)`); UI multi-select with Shift-range and "select all matching", a bulk bar (tags, note, add to or remove from the project); the "Series material" source with a project filter.
+3. **045 Places:** reverse geocoding (place, region, country), approximate places from neighbours in time, filter and search by place, place on cards and to the agent, set a place by hand for selected files.
+4. **046 Folders and saved filters:** the project's real subfolder tree in Library; saved filters per project.
 
 Read `vision.md` sections 2 (D14–D18) and 9, UVA's `jobs/pipeline.py` and `jobs/worker.py`, `docs/iterations/041-agent-run.md`, `039-project-only.md`, UVA's `catalog/queries.py` (`list_assets`) and `mcp_server.py`, and the UI's `pages/library/`. Keep MCP output compact (D3): tags and place add a few words per line.
 

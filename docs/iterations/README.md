@@ -91,3 +91,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 050 | 10.1 | UI | [Timeline playback](050-timeline-playback.md) |
 | 051 | 10.2 | UVA + UI | [The user's edits](051-user-edits.md) |
 | 052 | 10.3 | UVA + UI | [Replace with similar](052-replace-similar.md) |
+| 053 | 10.4 | UI | [Insert between clips](053-insert-clips.md) |

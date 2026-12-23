@@ -221,7 +221,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Play the timeline in the episode page from the proxies (two alternating video elements, voice-over in sync), with a playhead, seeking and keys.
 - [x] The user's edits: a plan-saving API with the same checks and versions marked as the user's; delete, reorder, trim with handles, frame steps and the audio waveform (UVA peaks for a time range); voice-over warnings and shifting.
 - [x] Replace a clip with similar ones: UVA shots similar to a time range (CLIP), tiers same occasion → project (default) → series → library; for speech, the same words or meaning.
-- [ ] Insert a clip between two, from search (text, tags, place, similar to a neighbour), with Quick Look in the pickers.
+- [x] Insert a clip between two, from search (text, tags, place, similar to a neighbour), with Quick Look in the pickers.
 
 ### Phase 11 — Series opening (both, D17)
 - [ ] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.

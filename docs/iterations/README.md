@@ -86,3 +86,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 045 | 9.3 | UVA + UI | [Places](045-places.md) |
 | 046 | 9.4 | UVA + UI | [Folders and saved filters](046-folders-filters.md) |
 | 047 | 9.5 | UVA + UI | [Library refinements: frame selection, tag search, notes as a list](047-library-refinements.md) |
+| 048 | 9.6 | UI | [Finder-like selection and Quick Look](048-quick-look.md) |

@@ -59,7 +59,7 @@
 - `cli/places.py` (new), `cli/tags.py` (`--place`), `main.py` (`list-assets --place`).
 - `mcp_server.py`: `@place` in lines, `list_assets(place=)`, and the place in `get_asset`.
 - Tests: `tests/test_places.py` (6 tests). The geocoding test uses the real data, so it needs no model download.
-- README, `.env` unchanged, `docs/openapi.json`, `docs/cli-reference.md`.
+- README, `docs/openapi.json`, `docs/cli-reference.md`.
 
 **video-production-studio**
 - `src/lib/place.ts` (new): `placeLabel` and `PLACE_SOURCES`.

@@ -219,7 +219,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 
 ### Phase 10 — Studio editing (both, D19)
 - [x] Play the timeline in the episode page from the proxies (two alternating video elements, voice-over in sync), with a playhead, seeking and keys.
-- [ ] The user's edits: a plan-saving API with the same checks and versions marked as the user's; delete, reorder, trim with handles, frame steps and the audio waveform (UVA peaks for a time range); voice-over warnings and shifting.
+- [x] The user's edits: a plan-saving API with the same checks and versions marked as the user's; delete, reorder, trim with handles, frame steps and the audio waveform (UVA peaks for a time range); voice-over warnings and shifting.
 - [ ] Replace a clip with similar ones: UVA shots similar to a time range (CLIP), tiers same occasion → project (default) → series → library; for speech, the same words or meaning.
 - [ ] Insert a clip between two, from search (text, tags, place, similar to a neighbour), with Quick Look in the pickers.
 

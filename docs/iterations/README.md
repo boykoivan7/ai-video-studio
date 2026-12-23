@@ -89,3 +89,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 048 | 9.6 | UI | [Finder-like selection and Quick Look](048-quick-look.md) |
 | 049 | 9.7 | UI | [Tagging from Quick Look, tag autocomplete](049-quick-tagging.md) |
 | 050 | 10.1 | UI | [Timeline playback](050-timeline-playback.md) |
+| 051 | 10.2 | UVA + UI | [The user's edits](051-user-edits.md) |

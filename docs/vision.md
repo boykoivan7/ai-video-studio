@@ -43,6 +43,7 @@ Recorded on 2026-12-13. Revisit them only on purpose.
 | D16 | **User tags, places and library organization.** | Recorded 2026-12-22 with the user. The user tags files (one or many at once); tags belong to the file, not a project, are filterable and searchable, and the agent sees them. Places come from GPS through offline reverse geocoding (`reverse_geocoder`, GeoNames cities; approved), shown on cards, filterable and visible to the agent; files without GPS may take the place of files filmed nearby in time, marked as approximate. No virtual folders: the project's real subfolders and saved filters organize the library. |
 | D17 | **A series may have an opening (title sequence), never required.** | Recorded 2026-12-22 with the user. A project has a **kind**: ordinary (a country, a topic, an independent video) or **series opening**; the kind is stored with the project and shown in Projects and Folders, and all special behavior follows from it. The series page creates the opening project ("<series>: opening"); a series has at most one. Everything else works as in any project: its own folders (whole countries or only candidate subfolders, analyzed once and reused by country projects later), the user's "intro" tags, the music as an audio file, and episodes "Opening v1", "v2" that the agent cuts on the music's beats. After rendering in Resolve into a folder of that project, the user picks the rendered file as the series' opening file. Each episode of the series has "With opening", off by default; when on, the export puts the opening file first. Because of its kind, the opening project's episodes do not count as the series' episodes: their footage is not "already used" for the country episodes, and their short beat-cut pacing is not shown as the series' pacing. No project kind "all of the series' material": country projects need not exist before the opening. |
 | D18 | **Two levels of analysis; the active project first.** | Recorded 2026-12-22 with the user, for about 20 countries of ~1,000 files each: full analysis takes roughly a minute per file on this machine (descriptions about 11 s per shot), about two weeks for everything. **Quick** analysis (metadata, proxy, poster and filmstrip, shots with picture embeddings) runs for every file that enters the library and is enough to browse and to search by how a shot looks. **Full** analysis (transcription, descriptions, summaries) starts only with the project's "Analyze fully" button (Folders), never just by opening a project; from then on the project is in full mode and files that join it later are analyzed fully too. A series opening project is in full mode from the start (its few chosen files need descriptions for the agent). Full analysis runs with job priority, so the project the user started it for goes first. Folders shows progress (quick done, full n of m); before full analysis the agent can still search by look, and `library_overview` says that speech search is not available yet. Country projects are created early, all in the series, so the material is organized before episodes exist. Library and Search in a project gain the source **"Series material"**: every file of the series' projects, filterable by project; the opening project is filled by choosing from it, not by adding folders. |
+| D19 | **The user edits the agent's timeline in the studio.** | Recorded 2026-12-23 with the user, before the series opening (which becomes phase 11, since it needs the same tools). The episode page plays the plan in the browser from the proxies (no rendering; Resolve still renders, D4). The user deletes, reorders, trims (handles, frame steps and the audio waveform to cut at pauses) and inserts clips, and replaces a clip with similar ones: other takes of the same occasion first, then similar shots in the **project by default**, and the series or the whole library on request; for speech, other takes of the same words or similar meaning. Every user edit is saved as a new plan version marked as the user's, through the same checks as the agent's plans, so versions are the undo and the agent sees what the user changed. Voice-over stays at its timeline time; edits that move the clips under it warn and offer to shift it. |
 
 ## 3. System overview
 
@@ -216,23 +217,29 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Places from GPS (offline reverse geocoding); place on cards, filter and search; agent sees it; approximate place for files without GPS from files filmed nearby in time; set a place by hand for selected files (045).
 - [x] Library browses the project's real subfolders; saved filters (046).
 
-### Phase 10 — Series opening (both, D17)
+### Phase 10 — Studio editing (both, D19)
+- [ ] Play the timeline in the episode page from the proxies (two alternating video elements, voice-over in sync), with a playhead, seeking and keys.
+- [ ] The user's edits: a plan-saving API with the same checks and versions marked as the user's; delete, reorder, trim with handles, frame steps and the audio waveform (UVA peaks for a time range); voice-over warnings and shifting.
+- [ ] Replace a clip with similar ones: UVA shots similar to a time range (CLIP), tiers same occasion → project (default) → series → library; for speech, the same words or meaning.
+- [ ] Insert a clip between two, from search (text, tags, place, similar to a neighbour), with Quick Look in the pickers.
+
+### Phase 11 — Series opening (both, D17)
 - [ ] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.
 - [ ] The series' opening project (a project of kind "series opening", created from the series page, at most one per series) and the opening file chosen from its videos. Its episodes are left out of the series' used footage, repeat warnings and pacing.
 - [ ] "With opening" per episode (off by default); the export puts the opening file first.
 - [ ] If needed: add single files to a project by path, for candidates spread over many folders.
 
-### Phase 11 — Chat in the app (VPS, D15)
+### Phase 12 — Chat in the app (VPS, D15)
 - [ ] Spike: run `codex exec` with the uva and studio MCP servers from the studio backend; stream the answer; resume a conversation.
 - [ ] A chat panel on the episode page (project and episode known), with tool permissions limited to our MCP servers. The agents' own apps remain the main way.
 
-### Phase 12 — Filling gaps (both)
+### Phase 13 — Filling gaps (both)
 - [ ] Asset requests created by the agent for a project and shown in the UI.
 - [ ] Free stock providers with license and attribution tracking.
 - [ ] Record requests fulfilled through the inbox folder, with automatic linking to the request and its project.
 - [ ] Locally generated voice-over and music (later; free models only).
 
-### Phase 13 — Production readiness and deeper integration
+### Phase 14 — Production readiness and deeper integration
 - [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
 

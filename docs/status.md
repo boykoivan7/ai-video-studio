@@ -4,7 +4,7 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 - **Updated:** 2026-12-23, after iteration 049 (phase 9 follow-up: tagging from Quick Look, tag autocomplete).
 - **Done:** phases 1–9. Phases 1–7 are merged into `main`; phases 8 (036–041) and 9 (042–049) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** phase 10, Series opening (D17); next iteration number: **050**. Phases 8 and 9 are not merged into `main`; the user chose to keep chaining branches.
+- **Next:** phase 10, Studio editing (D19, decided 2026-12-23; the series opening moved to phase 11); next iteration number: **050**. Phases 8 and 9 are not merged into `main`; the user chose to keep chaining branches.
 
 ## Where things are
 
@@ -30,33 +30,46 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: 10 — Series opening
+## Next phase: 10 — Studio editing
 
-Phase 9 (Library organization, vision D16 and D18) is complete (logs 042–049):
-- quick analysis for every file, and "Analyze fully" per project (`analyze_fully`, job priority, progress in Folders);
-- the user's tags and notes (a list per file), multi-select as in Finder (checkboxes, Cmd/Shift-clicks, a frame drawn with the mouse) with a bulk bar, Quick Look with the arrow keys and tagging in it, tag autocomplete, a search over all tags, and the "Series material" source with project chips;
-- places from GPS, approximate from neighbours in time, or set by hand;
-- the project's subfolder tree and saved filters.
+Phase 9 (Library organization, D16 and D18) is complete (logs 042–049). Library has:
+- quick analysis for every file, and full analysis per project;
+- tags (with autocomplete everywhere) and notes (a list per file);
+- selection as in Finder, with a frame drawn with the mouse, and a bulk bar;
+- Quick Look (Space, the arrows, X, T, N);
+- places, subfolders, saved filters, and the "Series material" source.
 
-The agent sees tags, notes and places in `list_assets` and `get_asset`, and filters with `tag=` and `place=`.
+The agent sees tags, notes and places.
 
-Phase 10 implements decision D17 (read it in `vision.md` section 2, and the phase in section 9). A series may have one opening (title sequence), never required:
-- **Opening project:**
-  - A project gets a **kind**: ordinary or **series opening**, stored with the project and shown in Projects and Folders.
-  - The series page creates the opening project ("<series>: opening"), at most one per series. It starts in full mode: call UVA's `analyze_fully` when it is created.
-  - It is filled by choosing from "Series material" (with the user's "intro" tags) and by its own folders.
-  - Its episodes do not count as the series' used footage, repeat warnings or pacing.
-- **Music:** tempo and beat times of audio files in UVA, offline and free. Choose the library with the user at the start of the phase and propose candidates with their install size, for example `librosa` (needs numba) or `aubio`, and compare them on a real theme tune. Then add a compact MCP tool for the agent and plan warnings for cuts off the beat.
-- **Opening file:**
-  - The user renders the cut in Resolve into a folder of the opening project, then picks that video as the series' opening file.
-  - Each episode has "With opening", off by default. When it is on, the OTIO export puts the opening file first.
-- If needed: add single files to a project by path, for candidates spread over many folders.
+**Decision D19 (2026-12-23, read it in `vision.md` section 2):** the user edits the agent's timeline in the studio. The series opening (D17) moves to phase 11. Today the episode page (`src/pages/studio/EpisodePage.tsx`) only shows a strip of keyframes (`ClipFrame`), a numbered clip list, notes for the agent, versions (restore), the summary and export. Plans are saved only by the MCP tool `save_edit_plan`, with no HTTP endpoint. The checks (`server/src/studio/plan.py` `check()`; `episodes.py` `save_plan`, `_repeats`) are already strong. UVA has alternatives only inside best-take groups (`catalog/takes.py`, `catalog/taste.py` `alternative_to`, CLIP ≥ 0.75 and the same occasion). There is no endpoint for "shots similar to this range".
 
-Proposed iterations (confirm with the user): 050 project kind and the opening project; 051 music analysis (library chosen first); 052 the opening file and "With opening" in the export; 053 an agent run that cuts an opening on the beats (measure tokens, as in 041).
+The user's choices: a separate phase before the opening; trimming with the **audio waveform** (to cut at pauses), not only handles and frame steps; replacement candidates **in the project by default** (series or library on request).
 
-Read `vision.md` sections 2 (D14, D17) and 9, `docs/iterations/049-quick-tagging.md`, `048-quick-look.md`, `047-library-refinements.md`, `044-tags-selection.md` and `041-agent-run.md`. In UVA read `catalog/projects.py` and `models/project.py`. In VPS read `server/studio/projects.py`, `series.py`, `episodes.py` and `export` (OTIO), and the UI's `pages/projects/` and the series page.
+Proposed iterations (confirm with the user):
+1. **050 Timeline playback** (UI):
+   - the plan plays from the proxies in two alternating `<video>` elements (the next clip preloaded), with the voice-over in an `<audio>` kept in sync;
+   - a playhead on the strip, clicks that seek, Space to play or pause, keys to jump to the next or previous cut.
+2. **051 The user's edits** (VPS and UVA):
+   - an HTTP endpoint that saves a plan through `check()`, as a new version marked `author: user` (`get_episode` shows the agent what changed);
+   - delete, drag to reorder, and trim with handles and ±1 frame;
+   - UVA's waveform peaks for a time range of the cached audio (16 kHz WAV, numpy), drawn under the trim handles;
+   - warnings inline;
+   - voice-over: it stays at its timeline time; when edits move the clips under it, warn and offer to shift it.
+3. **052 Replace with similar** (UVA and UI):
+   - a UVA endpoint for shots similar to an asset's time range (the mean CLIP embedding of its shots), in tiers: same occasion (takes, with reasons), then the project (default), then the series or the whole library;
+   - for speech, other takes of the same words (transcript) or similar meaning (E5);
+   - a panel with Quick Look; the chosen clip keeps the same duration, then can be trimmed.
+4. **053 Insert between clips:** "+" between blocks opens the same panel with search (text, tags, place, similar to a neighbour).
 
-Running servers: the last chat (047) restarted `uva serve` (dev library, migrated to 0022; the user's note "приліт" on IMG_0475.MOV is in `asset_notes`). `studio serve` runs from 043. Restart them if they are gone.
+Read:
+- `vision.md` sections 2 (D4, D11, D13, D19) and 9 (phase 10);
+- `docs/iterations/035-refinement.md` (notes and versions) and `049-quick-tagging.md` (the latest UI);
+- VPS: `server/src/studio/plan.py`, `episodes.py`, `api.py`, `mcp_server.py` (`get_episode`, `save_edit_plan`), `export.py`, and the UI's `src/pages/studio/EpisodePage.tsx`;
+- UVA: `catalog/takes.py`, `catalog/taste.py`, `catalog/semantic.py`, and `media/derive.py` (the audio and the waveform PNG).
+
+Keep MCP output compact (D3).
+
+Running servers: the last chat restarted `uva serve` (dev library, migrated to 0022; the user's note "приліт" on IMG_0475.MOV is in `asset_notes`). `studio serve` runs from 043. Restart them if they are gone. The UI runs with `npx vite --port 5199`.
 
 ## Open items
 

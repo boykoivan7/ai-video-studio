@@ -10,7 +10,7 @@
 
 | Repository | Branch | Base → Head | Tests |
 |---|---|---|---|
-| video-production-studio | iteration-048-quick-look (from `iteration-047-library-refinements`) | 7a88563 → 91d7e9c | UI 83 (was 80), server 64 (unchanged) |
+| video-production-studio | iteration-048-quick-look (from `iteration-047-library-refinements`) | 7a88563 → 47325fb | UI 83 (was 80), server 64 (unchanged) |
 | AI Video Studio (workspace) | iteration-048-quick-look (from `iteration-047-library-refinements`) | a69d79f → this commit | — |
 
 UVA is unchanged: it stays on `iteration-047-library-refinements`.
@@ -66,6 +66,17 @@ UVA is unchanged: it stays on `iteration-047-library-refinements`.
 
 - UI: lint, typecheck, 83 tests and the build pass.
 - **Not checked in a real browser.** The machine has Chrome, but no automation tool such as Playwright, and nothing was downloaded. The frame, the click guard, autoplay and keyboard focus behave in jsdom only, so the user should try them by hand.
+
+## Fix after the user's check
+
+- **What the user saw:** after selecting a file from Quick Look, a white line appeared across the bottom of the window. Selecting brings up the selection bar under the preview, and the line came with it.
+- **Likely cause:** the page became wider than the window, and Chrome showed a horizontal scrollbar. Scrollbars lie outside a `fixed` overlay, so the scrollbar stayed white. What exactly overflowed could not be confirmed without a browser.
+- **Fix (47325fb):**
+  - Quick Look renders into `<body>` through a portal;
+  - it hides the page's scrollbars while open (`overflow: hidden` on `<html>`, restored on close);
+  - the main area clips horizontal overflow (`overflow-x: clip`, which keeps the selection bar's `position: sticky` working).
+- The Quick Look test checks that the page's overflow is hidden while open and restored after closing.
+- **Waiting for the user to confirm in Chrome.**
 
 ## Known issues and next steps
 

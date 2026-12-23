@@ -82,3 +82,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 041 | 8.6 | VPS + UI | [Earlier episodes' pacing and an agent run](041-agent-run.md) |
 | 042 | 9.0 | UVA | [Whisper medium for the dev library](042-whisper-medium.md) |
 | 043 | 9.1 | UVA + VPS + UI | [Quick and full analysis](043-analysis-levels.md) |
+| 044 | 9.2 | UVA + UI | [Tags, selection and series material](044-tags-selection.md) |

@@ -210,9 +210,9 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 
 ### Phase 9 — Library organization (both, D16, D18)
 - [x] Quick and full analysis levels: quick for every file; full only after a project's "Analyze fully" (then for its later files too), with job priority and progress in Folders (043).
-- [ ] Select many files in Library (checkbox, Shift-range, all matching the filter) and act on them: add or remove user tags, a note, add to or remove from the project.
-- [ ] Library and Search source "Series material": every file of the series' projects, filterable by project.
-- [ ] User tags on files: filter, search, shown to the agent (`list_assets(tag=…)`, `get_asset`).
+- [x] Select many files in Library (checkbox, Shift-range, all matching the filter) and act on them: add or remove user tags, a note, add to or remove from the project (044).
+- [x] Library and Search source "Series material": every file of the series' projects, filterable by project (044).
+- [x] User tags on files: filter, search, shown to the agent (`list_assets(tag=…)`, `get_asset`) (044).
 - [ ] Places from GPS (offline reverse geocoding); place on cards, filter and search; agent sees it; approximate place for files without GPS from files filmed nearby in time; set a place by hand for selected files.
 - [ ] Library browses the project's real subfolders; saved filters.
 

@@ -213,7 +213,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Select many files in Library (checkbox, Shift-range, all matching the filter) and act on them: add or remove user tags, a note, add to or remove from the project (044).
 - [x] Library and Search source "Series material": every file of the series' projects, filterable by project (044).
 - [x] User tags on files: filter, search, shown to the agent (`list_assets(tag=…)`, `get_asset`) (044).
-- [ ] Places from GPS (offline reverse geocoding); place on cards, filter and search; agent sees it; approximate place for files without GPS from files filmed nearby in time; set a place by hand for selected files.
+- [x] Places from GPS (offline reverse geocoding); place on cards, filter and search; agent sees it; approximate place for files without GPS from files filmed nearby in time; set a place by hand for selected files (045).
 - [ ] Library browses the project's real subfolders; saved filters.
 
 ### Phase 10 — Series opening (both, D17)

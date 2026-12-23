@@ -209,7 +209,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] The agent sees the pacing of earlier episodes (chosen reference episodes were dropped with the user); an agent run through a project, including an intro from the series' footage (041).
 
 ### Phase 9 — Library organization (both, D16, D18)
-- [ ] Quick and full analysis levels: quick for every file; full only after a project's "Analyze fully" (then for its later files too), with job priority and progress in Folders.
+- [x] Quick and full analysis levels: quick for every file; full only after a project's "Analyze fully" (then for its later files too), with job priority and progress in Folders (043).
 - [ ] Select many files in Library (checkbox, Shift-range, all matching the filter) and act on them: add or remove user tags, a note, add to or remove from the project.
 - [ ] Library and Search source "Series material": every file of the series' projects, filterable by project.
 - [ ] User tags on files: filter, search, shown to the agent (`list_assets(tag=…)`, `get_asset`).

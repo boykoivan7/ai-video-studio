@@ -214,7 +214,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Library and Search source "Series material": every file of the series' projects, filterable by project (044).
 - [x] User tags on files: filter, search, shown to the agent (`list_assets(tag=…)`, `get_asset`) (044).
 - [x] Places from GPS (offline reverse geocoding); place on cards, filter and search; agent sees it; approximate place for files without GPS from files filmed nearby in time; set a place by hand for selected files (045).
-- [ ] Library browses the project's real subfolders; saved filters.
+- [x] Library browses the project's real subfolders; saved filters (046).
 
 ### Phase 10 — Series opening (both, D17)
 - [ ] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.

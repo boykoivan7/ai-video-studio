@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-24, after iteration 064 (phase 12: episode chat).
-- **Done:** phases 1–11 and iterations 063–064 of phase 12. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** iteration **065**, integration verification.
+- **Updated:** 2026-12-24, after iteration 065 (phase 12: integration verification).
+- **Done:** phases 1–11 and iterations 063–065 of phase 12. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
+- **Next:** phase 12 follow-up, D15 tool scope. Next iteration number: **066**.
 
 ## Where things are
 
@@ -30,18 +30,17 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: 12 — Chat in the app (D15)
+## Next phase: 12 follow-up — D15 tool scope
 
-063 added the Codex CLI bridge. 064 adds the episode Chat tab, streaming replies, Stop, and per-episode history and thread persistence in `chat.json`. The panel remains mounted when switching tabs. Studio reloads episode data after a turn.
+063 added the Codex CLI bridge. 064 added the episode Chat tab, streaming, Stop and per-episode history. 065 verified failures, interruption, restart recovery and the complete MCP episode workflow.
 
-Remaining approved iteration
-- **065** — Verify failures, interruption, restart, saved history and MCP use across the complete episode workflow. Confirm the available CLI tools meet D15's intended MCP-only scope.
+A real Codex run saved a one-clip plan in a temporary Studio episode through MCP and confirmed it on a resumed turn. The dev library was used for reads.
 
-A real two-turn Codex smoke test used a temporary Studio episode and the verified dev library. The thread and four messages were saved successfully. See `iterations/064-episode-chat.md`.
+The chat works, but the CLI bridge still exposes Codex's read-only built-in tools. The roadmap's MCP-only scope remains outstanding. Record the limitation before treating phase 12 as complete.
 
-Read `vision.md` sections 2 (D2, D3, D15), 5 and 9. Keep MCP output compact (D3). For dev use, launch Studio with the same `UVA_DATABASE_URL` and cache settings as the dev library.
+See `iterations/065-chat-verification.md` and `vision.md` sections 2 (D15), 5 and 9. Phase 13 follows once phase 12 is complete.
 
-Running servers: `uva serve` (dev library) and `studio serve` (real episodes, restarted in 064). Use a scratch `STUDIO_EPISODES_DIR` for saving tests. The UI runs with `npx vite --port 5199`.
+Running servers: `uva serve` (dev library) and `studio serve` (real episodes). Use a scratch `STUDIO_EPISODES_DIR` for saving tests. The UI runs with `npx vite --port 5199`.
 
 ## Open items
 

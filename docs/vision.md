@@ -235,7 +235,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [ ] If needed: add single files to a project by path, for candidates spread over many folders.
 
 ### Phase 12 — Chat in the app (VPS, D15)
-- [ ] Spike: run `codex exec` with the uva and studio MCP servers from the studio backend; stream the answer; resume a conversation.
+- [x] Spike: run `codex exec` with the uva and studio MCP servers from the studio backend; stream the answer; resume a conversation.
 - [ ] A chat panel on the episode page (project and episode known), with tool permissions limited to our MCP servers. The agents' own apps remain the main way.
 
 ### Phase 13 — Filling gaps (both)

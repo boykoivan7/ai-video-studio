@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-24, after iteration 060 (phase 11: beat timeline).
-- **Done:** phases 1–10 and iterations 059–060 of phase 11. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** iteration **061**, the series opening project and file.
+- **Updated:** 2026-12-24, after iteration 061 (phase 11: series opening project).
+- **Done:** phases 1–10 and iterations 059–061 of phase 11. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
+- **Next:** iteration **062**, per-episode export with opening.
 
 ## Where things are
 
@@ -32,14 +32,13 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 ## Next phase: 11 — Series opening (D17)
 
-Phase 11 is in progress. Iteration 059 adds offline tempo and beat analysis for audio files in full analysis, the `get_beats` MCP tool, and API detail fields. The dev database has been migrated and the dev UVA server restarted. The user installed librosa 0.11.0 and its import was verified. Real beat detection on a music file remains to be verified. Iteration 060 adds beat markers and cut warnings.
+Phase 11 is in progress. Iteration 059 adds offline tempo and beat analysis for audio files in full analysis, the `get_beats` MCP tool, and API detail fields. The dev database has been migrated and the dev UVA server restarted. The user installed librosa 0.11.0 and its import was verified. Real beat detection on a music file remains to be verified. Iteration 060 adds beat markers and cut warnings. Iteration 061 adds the opening project and rendered file selection, with opening episodes excluded from series history.
 
 Remaining approved iterations
-1. **061** — Create one opening project per series and select its rendered file. Exclude opening episodes from used footage, repeats and pacing.
-2. **062** — Per-episode `With opening` export, off by default.
-3. **063**, if needed — Add individual files to projects by path.
+1. **062** — Per-episode `With opening` export, off by default.
+2. **063**, if needed — Add individual files to projects by path.
 
-Read `vision.md` sections 2 (D4, D11, D13, D17, D19, D20) and 9. See `iterations/060-beat-timeline.md` for the latest work.
+Read `vision.md` sections 2 (D4, D11, D13, D17, D19, D20) and 9. See `iterations/061-series-opening.md` for the latest work.
 
 Keep MCP output compact (D3).
 

@@ -4,7 +4,7 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 - **Updated:** 2026-12-24, after iteration 066 (phase 12 complete).
 - **Done:** phases 1–12. Everything through 066 is in `main` in all three repositories (fast-forwarded locally in 066, not pushed yet). Phase 6 leftovers are listed under "Open items".
-- **Next:** phase 13, filling gaps. Next iteration number: **067**.
+- **Next:** phase 13, titles (D21). Next iteration number: **067**.
 
 ## Where things are
 
@@ -30,15 +30,17 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: 13 — Filling gaps (both)
+## Next phase: 13 — Titles (VPS, D21)
 
 Phase 12 is complete (063–066): the episode Chat tab runs the user's Codex CLI with only the uva and studio MCP servers. Phase 11 (059–062) added music beats, the series opening project and "With opening" export.
 
-Phase 13 (`vision.md` section 9, and section 4 "Fill the gaps"): asset requests created by the agent for a project and shown in the UI; free stock providers with license and attribution tracking; record requests fulfilled through an inbox folder, linked to the request and its project; locally generated voice-over and music later (free models only). Propose the iterations, and the stock providers and any new technology, before starting.
+The opening is one rendered file for every episode, but each episode needs its own title in it. D21: the studio renders titles as transparent images (free, local) in the series' style and puts them on V2 over the opening at export. Start with the Resolve import check (PNG, video with alpha, OTIO generator), then the series' title style, the episode's "Title in the opening", export, the player preview; titles inside episodes (places, captions) come later. Propose the iterations and the rendering library (Pillow or FFmpeg drawtext; nothing to download without asking) before starting.
 
-Read `vision.md` sections 2, 4 and 9 and `iterations/066-tool-scope.md`.
+Read `vision.md` sections 2 (D17, D21) and 9 (phase 13), and `iterations/062-with-opening.md` (how export places the opening) and `iterations/066-tool-scope.md`.
 
-Running servers after 066: `uva serve` (dev library) and `studio serve` (real episodes, dev library variables, bundled Codex; started with nohup, log in `.dev-logs/studio.log`). The UI: `./dev.sh` starts it (it keeps the running servers).
+After titles, phase 14 is filling gaps (asset requests, free stock, the inbox, generated voice-over and music) and phase 15 production readiness.
+
+Running: `./dev.sh` in the workspace (dev library, all three servers; see "Running it").
 
 ## Open items
 

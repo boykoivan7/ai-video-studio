@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-24, after iteration 058 (phase 10 follow-up: media panel, editors' add commands, overlay sound); phase 10 is complete.
-- **Done:** phases 1–10. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** phase 11, the series opening (D17); next iteration number: **059**. Phases 8–10 are not merged into `main`; the user chose to keep chaining branches.
+- **Updated:** 2026-12-24, after iteration 059 (phase 11: music analysis).
+- **Done:** phases 1–10 and iteration 059 of phase 11. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
+- **Next:** iteration **060**, beats on the timeline and cut warnings. The three repositories currently have the phase 10 merges on `main`.
 
 ## Where things are
 
@@ -32,25 +32,15 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 ## Next phase: 11 — Series opening (D17)
 
-Phase 10 (Studio editing, D19, D20) is complete, logs 050–058. The episode page is a multi-track editor:
-- the player over the full width;
-- V2+ overlays above a magnetic V1, A1 with the clips' waveforms, and A2+ audio (voice-over, music, extracted sound) with mute and volume per track;
-- drag, trim edges, split, extract audio, insert, replace and overlay;
-- a media panel beside the player (Browse with a source monitor, Search, Similar) with Insert, Overwrite, Place on a target track, Audio only, Append and drag and drop onto tracks; dialogs for trim, replace, insert;
-- undo and redo;
-- checks while editing;
-- saved as the user's version, which the agent sees in `get_episode`.
+Phase 11 is in progress. Iteration 059 adds offline tempo and beat analysis for audio files in full analysis, the `get_beats` MCP tool, and API detail fields. The dev database has been migrated and the dev UVA server restarted. The environment could not download librosa because DNS for files.pythonhosted.org failed. Install the project dependencies before running music jobs and verify real beat detection on a music file.
 
-Its plan, from `vision.md` section 9 (confirm the iterations with the user first):
-1. Music analysis in UVA: tempo and beats (choose a free offline library with the user), a compact agent tool, warnings for cuts off the beat, beats on the timeline.
-2. The opening project (kind "series opening", from the series page, one per series), and the opening file. Its episodes are left out of used footage, repeats and pacing.
-3. "With opening" per episode in the export.
-4. If needed: add single files to a project by path.
+Remaining approved iterations
+1. **060** — Show beats on the timeline and warn about cuts off the beat.
+2. **061** — Create one opening project per series and select its rendered file. Exclude opening episodes from used footage, repeats and pacing.
+3. **062** — Per-episode `With opening` export, off by default.
+4. **063**, if needed — Add individual files to projects by path.
 
-Read:
-- `vision.md` sections 2 (D4, D11, D13, D17, D19, D20) and 9;
-- `docs/iterations/058-media-panel.md` (the latest editor; 054–057 for its parts);
-- VPS: `server/src/studio/plan.py`, `episodes.py`, `export.py`, `mcp_server.py`, and in the UI `src/pages/studio/EpisodeEditor.tsx`, `TimelineTracks.tsx`, `TimelinePlayer.tsx`, `draft.ts`, `timeline.ts`.
+Read `vision.md` sections 2 (D4, D11, D13, D17, D19, D20) and 9. See `iterations/059-music-analysis.md` for the latest work.
 
 Keep MCP output compact (D3).
 

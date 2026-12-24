@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-24, after iteration 062 (phase 11 complete).
-- **Done:** phases 1–11. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** phase 12, chat in the app (D15). Next iteration number: **063**.
+- **Updated:** 2026-12-24, after iteration 063 (phase 12: Codex CLI).
+- **Done:** phases 1–11 and iteration 063 of phase 12. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
+- **Next:** iteration **064**, the episode chat panel.
 
 ## Where things are
 
@@ -32,15 +32,17 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 ## Next phase: 12 — Chat in the app (D15)
 
-Phase 11 is complete, iterations 059–062. The series opening project and rendered file can be configured on the series page. Each episode has a persistent With opening option, off by default; OTIO export prepends the opening and shifts the episode tracks. Opening episodes are excluded from series history and pacing.
+Iteration 063 implements the Studio Codex CLI bridge. A real subscription run called both UVA and Studio MCP, resumed its thread, and created a test episode in a temporary Studio directory. The backend streams normalized JSONL events from `codex exec`; messages arrive at the granularity emitted by the CLI.
 
-The user installed librosa 0.11.0 and its import was verified. Real beat detection accuracy on a music file remains to be checked. The optional single-file-by-path iteration was deferred because the library already supports adding indexed files individually.
+Remaining approved iterations
+1. **064** — Episode chat panel, message history and thread persistence, streaming display, stop and resume.
+2. **065** — Integration tests for failures, restart, saved history and MCP usage. Verify the complete episode workflow.
 
-Propose the phase 12 iterations before changing code. Read `vision.md` sections 2 (D2, D3, D15), 5 and 9, and `iterations/062-with-opening.md`. The first step is a spike for streaming and resuming `codex exec` with the UVA and Studio MCP servers. The chat panel follows after the spike.
+Read `vision.md` sections 2 (D2, D3, D15), 5 and 9, and `iterations/063-codex-cli.md`. The stream endpoint is `POST /api/v1/episodes/{id}/chat/stream`; send `message` and optionally `thread_id`. Events are `thread`, `message`, `activity`, `error`, and `done`. History is not persisted yet.
 
-Keep MCP output compact (D3).
+Keep MCP output compact (D3). Studio starts the UVA and Studio MCP executables locally. For dev use, launch Studio with the same `UVA_DATABASE_URL` and cache settings as the dev library.
 
-Running servers: `uva serve` (dev library) and `studio serve` (the real `server/data/episodes`, restarted in 062). Use a scratch `STUDIO_EPISODES_DIR` for saving tests. The UI runs with `npx vite --port 5199`.
+Running servers: `uva serve` (dev library) and `studio serve` (real episodes; use a scratch `STUDIO_EPISODES_DIR` for saving tests). The UI runs with `npx vite --port 5199`.
 
 ## Open items
 

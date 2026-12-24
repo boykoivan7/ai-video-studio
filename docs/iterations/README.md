@@ -98,3 +98,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 057 | 10 (follow-up) | VPS + UI | [Video tracks](057-video-tracks.md) |
 | 058 | 10 (follow-up) | VPS + UI | [Media panel and adding as in editors](058-media-panel.md) |
 | 059 | 11.1 | UVA + UI types | [Music analysis](059-music-analysis.md) |
+| 060 | 11.2 | VPS + UI | [Beat timeline and cut warnings](060-beat-timeline.md) |

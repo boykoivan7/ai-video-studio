@@ -41,6 +41,7 @@ This workspace folder is itself a git repository for the shared documents only. 
 - UI: `cd video-production-studio && . ~/.nvm/nvm.sh && nvm use` (Node 24; the machine default is older).
 - Studio backend: `cd video-production-studio/server && source activate.sh`.
 - Dev library for agents and the UI (not the real catalog): `source universal-video-analyzer/data/dev/env.sh`, then `uva serve`.
+- Everything at once on the dev library: `./dev.sh` (uva, studio and the UI with the same `UVA_*` variables; `--scratch` for scratch episodes).
 - Never run UVA commands that write to `universal-video-analyzer/data/analyzer.db` during manual testing; export a scratch `UVA_DATABASE_URL` on its own line and verify it with `uva status` first (details in UVA's `CLAUDE.md`).
 - After changing UVA code, restart a running `uva serve`: its worker fails jobs of types it does not know.
 - Scripts that start llama-server must stop it (`vision_server.stop()`); a leftover server holds about 2.8 GB on this 8 GB machine. Check with `ps aux | grep llama-server`.

@@ -236,7 +236,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 
 ### Phase 12 — Chat in the app (VPS, D15)
 - [x] Spike: run `codex exec` with the uva and studio MCP servers from the studio backend; stream the answer; resume a conversation.
-- [ ] A chat panel on the episode page (project and episode known), with tool permissions limited to our MCP servers. The agents' own apps remain the main way.
+- [x] A chat panel on the episode page (project and episode known), with tool permissions limited to our MCP servers (064–066; Codex's `apply_patch` has no switch in 0.179, the read-only sandbox rejects it). The agents' own apps remain the main way.
 
 ### Phase 13 — Filling gaps (both)
 - [ ] Asset requests created by the agent for a project and shown in the UI.

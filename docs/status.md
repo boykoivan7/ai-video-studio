@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-24, after iteration 063 (phase 12: Codex CLI).
-- **Done:** phases 1–11 and iteration 063 of phase 12. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** iteration **064**, the episode chat panel.
+- **Updated:** 2026-12-24, after iteration 064 (phase 12: episode chat).
+- **Done:** phases 1–11 and iterations 063–064 of phase 12. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
+- **Next:** iteration **065**, integration verification.
 
 ## Where things are
 
@@ -32,17 +32,16 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
 ## Next phase: 12 — Chat in the app (D15)
 
-Iteration 063 implements the Studio Codex CLI bridge. A real subscription run called both UVA and Studio MCP, resumed its thread, and created a test episode in a temporary Studio directory. The backend streams normalized JSONL events from `codex exec`; messages arrive at the granularity emitted by the CLI.
+063 added the Codex CLI bridge. 064 adds the episode Chat tab, streaming replies, Stop, and per-episode history and thread persistence in `chat.json`. The panel remains mounted when switching tabs. Studio reloads episode data after a turn.
 
-Remaining approved iterations
-1. **064** — Episode chat panel, message history and thread persistence, streaming display, stop and resume.
-2. **065** — Integration tests for failures, restart, saved history and MCP usage. Verify the complete episode workflow.
+Remaining approved iteration
+- **065** — Verify failures, interruption, restart, saved history and MCP use across the complete episode workflow. Confirm the available CLI tools meet D15's intended MCP-only scope.
 
-Read `vision.md` sections 2 (D2, D3, D15), 5 and 9, and `iterations/063-codex-cli.md`. The stream endpoint is `POST /api/v1/episodes/{id}/chat/stream`; send `message` and optionally `thread_id`. Events are `thread`, `message`, `activity`, `error`, and `done`. History is not persisted yet.
+A real two-turn Codex smoke test used a temporary Studio episode and the verified dev library. The thread and four messages were saved successfully. See `iterations/064-episode-chat.md`.
 
-Keep MCP output compact (D3). Studio starts the UVA and Studio MCP executables locally. For dev use, launch Studio with the same `UVA_DATABASE_URL` and cache settings as the dev library.
+Read `vision.md` sections 2 (D2, D3, D15), 5 and 9. Keep MCP output compact (D3). For dev use, launch Studio with the same `UVA_DATABASE_URL` and cache settings as the dev library.
 
-Running servers: `uva serve` (dev library) and `studio serve` (real episodes; use a scratch `STUDIO_EPISODES_DIR` for saving tests). The UI runs with `npx vite --port 5199`.
+Running servers: `uva serve` (dev library) and `studio serve` (real episodes, restarted in 064). Use a scratch `STUDIO_EPISODES_DIR` for saving tests. The UI runs with `npx vite --port 5199`.
 
 ## Open items
 

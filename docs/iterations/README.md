@@ -102,3 +102,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 061 | 11.3 | VPS + UI | [Series opening project](061-series-opening.md) |
 | 062 | 11.4 | VPS + UI | [With opening export](062-with-opening.md) |
 | 063 | 12.1 | VPS | [Codex CLI bridge](063-codex-cli.md) |
+| 064 | 12.2 | VPS + UI | [Episode chat](064-episode-chat.md) |

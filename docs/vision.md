@@ -226,7 +226,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 
 - [x] The timeline editor (054–055): a full-width timeline, dialogs, browsing the library, undo and redo, clips' waveforms on A1.
 - [x] Audio tracks A2+ with extract audio and per-track mute and volume (D20, iteration 056).
-- [ ] Video tracks V2+ for overlays (D20, iteration 057).
+- [x] Video tracks V2+ for overlays (D20, iteration 057).
 
 ### Phase 11 — Series opening (both, D17)
 - [ ] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.

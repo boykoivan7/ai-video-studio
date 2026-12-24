@@ -95,3 +95,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 054 | 10 (follow-up) | UI | [Timeline editor](054-timeline-editor.md) |
 | 055 | 10 (follow-up) | UI | [Timeline audio and trim transport](055-timeline-audio.md) |
 | 056 | 10 (follow-up) | VPS + UI | [Audio tracks](056-audio-tracks.md) |
+| 057 | 10 (follow-up) | VPS + UI | [Video tracks](057-video-tracks.md) |

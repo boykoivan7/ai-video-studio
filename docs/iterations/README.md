@@ -74,3 +74,26 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 033 | 7.6 | VPS | [A series built by an agent; smaller studio tools](033-agent-run.md) |
 | 034 | 7.7 | UVA | [Compact library search for agents](034-uva-tools.md) |
 | 035 | 7.8 | VPS + UI | [Refinement from the UI: notes, plan versions, keyframes](035-refinement.md) |
+| 036 | 8.1 | UVA + UI types | [Projects in the library](036-uva-projects.md) |
+| 037 | 8.2 | VPS + UVA | [Studio episodes and collections in projects](037-studio-projects.md) |
+| 038 | 8.3 | UI + VPS + UVA | [The UI in a project](038-ui-projects.md) |
+| 039 | 8.4 | UI + UVA + VPS | [All work in projects](039-project-only.md) |
+| 040 | 8.5 | UVA + VPS + UI | [Removing projects and folders](040-removal.md) |
+| 041 | 8.6 | VPS + UI | [Earlier episodes' pacing and an agent run](041-agent-run.md) |
+| 042 | 9.0 | UVA | [Whisper medium for the dev library](042-whisper-medium.md) |
+| 043 | 9.1 | UVA + VPS + UI | [Quick and full analysis](043-analysis-levels.md) |
+| 044 | 9.2 | UVA + UI | [Tags, selection and series material](044-tags-selection.md) |
+| 045 | 9.3 | UVA + UI | [Places](045-places.md) |
+| 046 | 9.4 | UVA + UI | [Folders and saved filters](046-folders-filters.md) |
+| 047 | 9.5 | UVA + UI | [Library refinements: frame selection, tag search, notes as a list](047-library-refinements.md) |
+| 048 | 9.6 | UI | [Finder-like selection and Quick Look](048-quick-look.md) |
+| 049 | 9.7 | UI | [Tagging from Quick Look, tag autocomplete](049-quick-tagging.md) |
+| 050 | 10.1 | UI | [Timeline playback](050-timeline-playback.md) |
+| 051 | 10.2 | UVA + UI | [The user's edits](051-user-edits.md) |
+| 052 | 10.3 | UVA + UI | [Replace with similar](052-replace-similar.md) |
+| 053 | 10.4 | UI | [Insert between clips](053-insert-clips.md) |
+| 054 | 10 (follow-up) | UI | [Timeline editor](054-timeline-editor.md) |
+| 055 | 10 (follow-up) | UI | [Timeline audio and trim transport](055-timeline-audio.md) |
+| 056 | 10 (follow-up) | VPS + UI | [Audio tracks](056-audio-tracks.md) |
+| 057 | 10 (follow-up) | VPS + UI | [Video tracks](057-video-tracks.md) |
+| 058 | 10 (follow-up) | VPS + UI | [Media panel and adding as in editors](058-media-panel.md) |

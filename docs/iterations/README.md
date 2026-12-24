@@ -100,3 +100,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 059 | 11.1 | UVA + UI types | [Music analysis](059-music-analysis.md) |
 | 060 | 11.2 | VPS + UI | [Beat timeline and cut warnings](060-beat-timeline.md) |
 | 061 | 11.3 | VPS + UI | [Series opening project](061-series-opening.md) |
+| 062 | 11.4 | VPS + UI | [With opening export](062-with-opening.md) |

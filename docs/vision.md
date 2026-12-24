@@ -229,9 +229,9 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Video tracks V2+ for overlays (D20, iteration 057).
 
 ### Phase 11 — Series opening (both, D17)
-- [ ] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.
-- [ ] The series' opening project (a project of kind "series opening", created from the series page, at most one per series) and the opening file chosen from its videos. Its episodes are left out of the series' used footage, repeat warnings and pacing.
-- [ ] "With opening" per episode (off by default); the export puts the opening file first.
+- [x] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.
+- [x] The series' opening project (a project of kind "series opening", created from the series page, at most one per series) and the opening file chosen from its videos. Its episodes are left out of the series' used footage, repeat warnings and pacing.
+- [x] "With opening" per episode (off by default); the export puts the opening file first.
 - [ ] If needed: add single files to a project by path, for candidates spread over many folders.
 
 ### Phase 12 — Chat in the app (VPS, D15)

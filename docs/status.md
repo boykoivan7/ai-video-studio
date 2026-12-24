@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-24, after iteration 061 (phase 11: series opening project).
-- **Done:** phases 1–10 and iterations 059–061 of phase 11. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
-- **Next:** iteration **062**, per-episode export with opening.
+- **Updated:** 2026-12-24, after iteration 062 (phase 11 complete).
+- **Done:** phases 1–11. Phases 1–7 are merged into `main`; phases 8 (036–041), 9 (042–049) and 10 (050–058) wait on their branches. Phase 6 leftovers are listed under "Open items".
+- **Next:** phase 12, chat in the app (D15). Next iteration number: **063**.
 
 ## Where things are
 
@@ -30,19 +30,17 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: 11 — Series opening (D17)
+## Next phase: 12 — Chat in the app (D15)
 
-Phase 11 is in progress. Iteration 059 adds offline tempo and beat analysis for audio files in full analysis, the `get_beats` MCP tool, and API detail fields. The dev database has been migrated and the dev UVA server restarted. The user installed librosa 0.11.0 and its import was verified. Real beat detection on a music file remains to be verified. Iteration 060 adds beat markers and cut warnings. Iteration 061 adds the opening project and rendered file selection, with opening episodes excluded from series history.
+Phase 11 is complete, iterations 059–062. The series opening project and rendered file can be configured on the series page. Each episode has a persistent With opening option, off by default; OTIO export prepends the opening and shifts the episode tracks. Opening episodes are excluded from series history and pacing.
 
-Remaining approved iterations
-1. **062** — Per-episode `With opening` export, off by default.
-2. **063**, if needed — Add individual files to projects by path.
+The user installed librosa 0.11.0 and its import was verified. Real beat detection accuracy on a music file remains to be checked. The optional single-file-by-path iteration was deferred because the library already supports adding indexed files individually.
 
-Read `vision.md` sections 2 (D4, D11, D13, D17, D19, D20) and 9. See `iterations/061-series-opening.md` for the latest work.
+Propose the phase 12 iterations before changing code. Read `vision.md` sections 2 (D2, D3, D15), 5 and 9, and `iterations/062-with-opening.md`. The first step is a spike for streaming and resuming `codex exec` with the UVA and Studio MCP servers. The chat panel follows after the spike.
 
 Keep MCP output compact (D3).
 
-Running servers: `uva serve` (dev library, restarted in 052), `studio serve` (the real `server/data/episodes`; use a scratch `STUDIO_EPISODES_DIR` for saving tests). The UI runs with `npx vite --port 5199`.
+Running servers: `uva serve` (dev library) and `studio serve` (the real `server/data/episodes`, restarted in 062). Use a scratch `STUDIO_EPISODES_DIR` for saving tests. The UI runs with `npx vite --port 5199`.
 
 ## Open items
 

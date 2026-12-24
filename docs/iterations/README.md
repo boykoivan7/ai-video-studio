@@ -107,3 +107,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 066 | 12.4 | VPS + workspace | [Chat tool scope and one start command](066-tool-scope.md) |
 | 067 | 13.1 | VPS | [Rename and delete episodes in Studio](067-episode-manage.md) |
 | 068 | 13.2 | VPS | [Allow empty plans in the backend](068-empty-plans.md) |
+| 069 | 13.3 | VPS | [Empty timeline editor in the UI](069-empty-editor.md) |

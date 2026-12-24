@@ -105,3 +105,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 064 | 12.2 | VPS + UI | [Episode chat](064-episode-chat.md) |
 | 065 | 12.3 | VPS + UI | [Chat integration verification](065-chat-verification.md) |
 | 066 | 12.4 | VPS + workspace | [Chat tool scope and one start command](066-tool-scope.md) |
+| 067 | 13.1 | VPS | [Rename and delete episodes in Studio](067-episode-manage.md) |

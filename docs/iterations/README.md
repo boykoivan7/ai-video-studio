@@ -124,3 +124,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 083 | 15.5 | VPS | [Render and export titles](083-title-export.md) |
 | 084 | 15.6 | VPS | [Place and caption titles](084-place-captions.md) |
 | 085 | 15.7 | VPS | [Phase 15 review fixes](085-titles-fixes.md) |
+| 086 | 16.1 | UVA + VPS | [Photo overlays over lower tracks, smaller Folders fixes](086-picture-folder.md) |

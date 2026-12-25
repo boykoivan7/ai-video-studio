@@ -7,7 +7,7 @@
 
 | Repository | Branch | Base → Head | Tests |
 |---|---|---|---|
-| video-production-studio | iteration-085-titles-fixes | 08d1dc9 → 3c70f36 | Server 128, UI 148 passed |
+| video-production-studio | iteration-085-titles-fixes | 08d1dc9 → acc13b1 | Server 129, UI 148 passed |
 | workspace | iteration-085-titles-fixes | 75e1c70 → this commit | — |
 
 ## Summary
@@ -50,6 +50,13 @@ smaller issues are fixed.
 - Titles vanished after a reload for the user: the running `studio serve`
   predated 080 and silently dropped the unknown `titles` field. `UserPlan`
   now refuses unknown fields (422) instead (3c70f36).
+- Photos showed "Media Offline" after their first frame in Resolve. Tests
+  with synthetic stills (`server/data/still-check/`, ignored) showed the
+  cause: clips on V1 whose source range ended 1–4 frames past their file
+  (an end rounded up against a rounded-down duration). With any such clip in
+  the timeline, Resolve showed the stills offline. The export now keeps every
+  source range inside its file: it starts the clip earlier to keep its length
+  and sync, and shortens it only when the file is shorter (acc13b1).
 - Series page: the font field is cleared after an upload; the sting search
   waits 300 ms after typing.
 
@@ -60,7 +67,7 @@ are unchanged). MCP tool definitions are unchanged at 5,443 characters.
 
 ## Verification
 
-Server pytest: 128 passed. UI lint, typecheck, 148 tests and build passed.
+Server pytest: 129 passed. UI lint, typecheck, 148 tests and build passed.
 A real batch render of a PNG and an animated place title at 25 fps took
 18.6 s in one run (about 806 MB peak); the MOV is ProRes 4444 at 25 fps with
 50 frames for 2 s, and a second call came from the cache in 0.01 s. No

@@ -241,12 +241,22 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] A chat panel on the episode page (project and episode known), with tool permissions limited to our MCP servers (064–066; Codex's `apply_patch` has no switch in 0.179, the read-only sandbox rejects it). The agents' own apps remain the main way.
 
 ### Phase 13 — Episodes without the agent (VPS, D22)
-- [ ] Create an episode in the UI: "New episode" in the project's Studio (title, brief; the series comes from the project); rename and delete an episode.
-- [ ] Plans may be empty: the backend accepts a user plan with no clips (warnings, not errors), `get_episode` and the agent handle it, export says that clips are needed.
-- [ ] The episode page opens the editor on an empty timeline when there is no plan; the media panel's Append, Insert and Overwrite work on an empty V1; audio and overlay tracks can be added first; the first save makes version 1 (the user's).
-- [ ] An agent continues a plan the user started, and the user continues the agent's, checked with a real Codex turn in the Chat tab.
+- [x] Create an episode in the UI: "New episode" in the project's Studio (title, brief; the series comes from the project); rename and delete an episode.
+- [x] Plans may be empty: the backend accepts a user plan with no clips (warnings, not errors), `get_episode` and the agent handle it, export says that clips are needed.
+- [x] The episode page opens the editor on an empty timeline when there is no plan; the media panel's Append, Insert and Overwrite work on an empty V1; audio and overlay tracks can be added first; the first save makes version 1 (the user's).
+- [x] An agent continues a plan the user started, and the user continues the agent's, checked with a real Codex turn in the Chat tab (071).
 
-### Phase 14 — Titles with Remotion (VPS, D21)
+### Phase 14 — Editor improvements (VPS, from the user's notes after phase 13)
+The user's `bugs-ideas.txt` (2026-12-25). Items marked (decision) change D17 or D20 and are decided with the user first.
+- [ ] Sound of V2+ clips heard and exported like V1's; moving clips between V1 and V2+ (decision: CapCut-like linked clip audio, where Extract audio uses a free A track or a new one, D20).
+- [ ] Add whole files or any part of them (not only one detected shot) in Insert, Replace, Overwrite and Append.
+- [ ] Project sources: add single files (phase 11's deferred item) and pick files or folders in a dialog instead of typing paths.
+- [ ] Volume in dB per clip and per track (A1 too), with the waveform following it.
+- [ ] Overlay size and position on V2+ (scale and place a picture-in-picture), in the player and the OTIO export.
+- [ ] The opening shown on the timeline with "With opening" (read-only); (decision) the opening as a cold open + a short series ident with the episode's title, which meets phase 15's titles (D17, D21).
+- [ ] UX: a visible track target (what clicking V1/V2/A2 does), automatic reload when the agent saves instead of "Refresh plan", a simpler series-opening flow.
+
+### Phase 15 — Titles with Remotion (VPS, D21)
 - [ ] Set up Remotion in the VPS repository (ask before installing; note the licence): one title template, rendered from the studio backend as ProRes 4444 with alpha and as a PNG; measure render time and memory on this 8 GB machine; check how the free Resolve imports both from OTIO on V2. Decide the formats from the result.
 - [ ] Templates as React components shared by the player and the renderer: episode title first, then place and caption. The series chooses templates and their style (font from a local file, size, colours, position, start in the opening, duration, animation); a preview with `@remotion/player` on the series page over the opening file.
 - [ ] "Title in the opening" on the episode, its title by default, shown with "With opening"; the agent reads and sets it through `studio mcp` (keep tool definitions within the 5,500-character limit).
@@ -254,13 +264,13 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [ ] The editor's player shows titles with `@remotion/player`, in sync with the timeline.
 - [ ] Titles inside an episode (a place, a caption) as clips on a title track, with the place proposed from GPS.
 
-### Phase 15 — Filling gaps (both)
+### Phase 16 — Filling gaps (both)
 - [ ] Asset requests created by the agent for a project and shown in the UI.
 - [ ] Free stock providers with license and attribution tracking.
 - [ ] Record requests fulfilled through the inbox folder, with automatic linking to the request and its project.
 - [ ] Locally generated voice-over and music (later; free models only).
 
-### Phase 16 — Production readiness and deeper integration
+### Phase 17 — Production readiness and deeper integration
 - [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
 

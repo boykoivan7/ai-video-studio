@@ -87,5 +87,5 @@ headless Chrome was left running.
   the browser validates the submit. Colour values are not validated on the
   server (the form uses colour pickers).
 - The title and photo caches are never pruned.
-- Resolve playback of the photo clips needs the user's check.
+- The user confirmed in Resolve that the photo clips play for their whole length (2026-12-25).
 - Next: phase 16 from 086.

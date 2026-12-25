@@ -113,3 +113,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 072 | 14.1 | VPS | [Whole files or any part](072-whole-files.md) |
 | 073 | 14.2 | VPS | [Linked sound on V2+ and moving clips between tracks](073-linked-sound.md) |
 | 074 | 14.3 | VPS | [Volume in dB per clip and per track](074-volume-db.md) |
+| 075 | 14.4 | VPS | [Overlay size and position](075-overlay-frame.md) |

@@ -252,7 +252,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] Add whole files or any part of them (not only one detected shot) in Insert, Replace, Overwrite and Append (072: the Length switch).
 - [ ] Project sources: add single files (phase 11's deferred item) and pick files or folders in a dialog instead of typing paths.
 - [x] Volume in dB per clip and per track (A1 too), with the waveform following it (074: −40 to +12 dB, Web Audio above 0 dB).
-- [ ] Overlay size and position on V2+ (scale and place a picture-in-picture), in the player and the OTIO export.
+- [x] Overlay size and position on V2+ (scale and place a picture-in-picture), in the player and the OTIO export (075: presets, drag and corner in the player; the box in OTIO metadata, which Resolve does not apply).
 - [ ] Remove the series opening (077, the user's choice in 072): the opening project, opening file, "With opening" and its export go; a series ident (a title template and a sting audio file added as ordinary clips) replaces it in phase 15. Record the decision replacing D17 there.
 - [ ] UX: a visible track target (what clicking V1/V2/A2 does), automatic reload when the agent saves instead of "Refresh plan".
 

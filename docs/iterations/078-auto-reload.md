@@ -8,7 +8,7 @@
 | Repository | Branch | Base → Head | Tests |
 |---|---|---|---|
 | video-production-studio | iteration-078-auto-reload | ae245ea → 6a4fd71 | UI 141 passed (was 139), server 99 passed |
-| AI Video Studio (workspace) | iteration-078-auto-reload | c5888de → (see `git log -1`) | — |
+| AI Video Studio (workspace) | iteration-078-auto-reload | c5888de → (see `git log -1`) | — (`dev.sh` fix) |
 
 UVA is unchanged.
 
@@ -49,6 +49,10 @@ None.
 
 - `npm run lint`, `npm run typecheck`, `npm test` 141 passed, `npm run build`; server `pytest` 99 passed.
 - Headless Chrome (scratch studio on :8767): with no edits, a version saved through the API turned "Version 8" into "Version 9" on its own within 7 s, with no banner. After deleting a clip, the next saved version (10) showed "Version 10 was saved elsewhere while you were editing. Load version 10 · Keep mine".
+
+## Follow-up: `dev.sh` exited silently
+
+After 078 the user reported that `./dev.sh --restart` did nothing. With `set -eo pipefail`, `listener` (`lsof … | head -1`) failed when nothing listened on a port, and the assignment ended the script without a message. 070 had only tried it with every port busy. `listener` now ends with `|| true`. Checked: `./dev.sh --restart` stopped the old studio (PID 55479, from 2026-12-24) and started uva, studio and the UI (all three answer 200).
 
 ## Known issues and next steps
 

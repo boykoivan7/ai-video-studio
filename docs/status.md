@@ -55,7 +55,7 @@ Read `vision.md` sections 2 (D11, D20, D21, D23) and 9 (phase 15), then `iterati
 
 After phase 15: phase 16 filling gaps (asset requests, free stock, the inbox, generated voice-over and music), phase 17 production readiness.
 
-Running: `./dev.sh` in the workspace (dev library, all three servers; see "Running it"); `./dev.sh --restart` if it warns about a stale server. The user's `studio serve` on :8766 has been from before 068 for this whole phase, so restart it to see phase 14.
+Running: `./dev.sh` in the workspace (dev library, all three servers; see "Running it"); `./dev.sh --restart` if it warns about a stale server. `dev.sh` exited silently when a port was free until the fix after 078 (`listener … || true`); `./dev.sh --restart` now works and replaced the user's pre-068 studio.
 
 For browser checks (used in 073–078): start `uva serve` on the dev library, a scratch `studio serve --port 8767` with `STUDIO_EPISODES_DIR` in the session scratchpad, and Vite on :5199 with `VITE_STUDIO_URL=http://127.0.0.1:8767`, all from one background script, and stop it with its task. Then drive headless Chrome over CDP from Node 24 (`--remote-debugging-port`, `Input.dispatchMouseEvent`, `Page.captureScreenshot`); Vite listens on `localhost` (IPv6), not 127.0.0.1.
 

@@ -53,7 +53,8 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 
-listener() { lsof -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1; }
+# lsof fails when nothing listens; with pipefail that would end the script.
+listener() { lsof -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; }
 
 # Warns when the server on a port started before the last change to its code:
 # it then lacks that change (iteration 070 found a studio server from before 068).

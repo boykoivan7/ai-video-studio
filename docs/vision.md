@@ -259,12 +259,14 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] UX: a visible track target (what clicking V1/V2/A2 does; 073 tooltips), automatic reload when the agent saves instead of "Refresh plan" (078: polling, load or keep the user's edits).
 
 ### Phase 15 — Titles and the series ident with Remotion (VPS, D21, D23)
-- [ ] Set up Remotion in the VPS repository (ask before installing; note the licence): one title template, rendered from the studio backend as ProRes 4444 with alpha and as a PNG; measure render time and memory on this 8 GB machine; check how the free Resolve imports both from OTIO on V2. Decide the formats from the result.
-- [ ] Titles on the timeline: a title is a clip on V2+ (template, text, style, at, length) like an overlay; the plan stores it, the agent sets it through `studio mcp` (template, text, time only; keep tool definitions within the 5,500-character limit), and the editor's player shows it with `@remotion/player` in sync.
-- [ ] Templates as React components shared by the player and the renderer: the series ident's title first, then place and caption. The series page sets the ident template's style (font from a local file, size, colours, position, duration, animation) with a preview, and chooses the sting audio file.
-- [ ] "Add series ident" in the editor (and for the agent): the title at the playhead on V2 with the episode's title as text, and the sting on a free A track, as ordinary clips.
-- [ ] Export: render each title (cached by template, text and style) and place it on its track at its time (OTIO, D11). Warn when the text does not fit.
-- [ ] Titles inside an episode (a place, a caption), with the place proposed from GPS.
+- [x] Set up Remotion and render transparent PNG and ProRes 4444 locally (079). PNG is used for static titles and MOV for animation (083).
+- [ ] Check PNG and MOV transparency and playback in free Resolve using the 079 samples; format choice remains provisional.
+- [x] Titles on the timeline: a title is a clip on V2+ (template, text, style, at, length) like an overlay; the plan stores it, the agent sets it through `studio mcp` (template, text, time only; keep tool definitions within the 5,500-character limit), and the editor's player shows it with `@remotion/player` in sync.
+- [x] Templates as React components shared by the player and the renderer: the series ident's title first, then place and caption. The series page sets the ident template's style (font from a local file, size, colours, position, duration, animation) with a preview, and chooses the sting audio file.
+- [x] "Add series ident" in the editor (and for the agent): the title at the playhead on V2 with the episode's title as text, and the sting on a free A track, as ordinary clips.
+- [x] Export: render each title (cached by template, text and style) and place it on its track at its time (OTIO, D11). Warn when the text does not fit.
+- [x] Titles inside an episode (a place, a caption), with the place proposed from GPS.
+
 
 ### Phase 16 — Filling gaps (both)
 - [ ] Asset requests created by the agent for a project and shown in the UI.

@@ -122,3 +122,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 081 | 15.3 | VPS | [Series ident style and sting](081-series-style.md) |
 | 082 | 15.4 | VPS | [Add the series ident](082-series-ident.md) |
 | 083 | 15.5 | VPS | [Render and export titles](083-title-export.md) |
+| 084 | 15.6 | VPS | [Place and caption titles](084-place-captions.md) |

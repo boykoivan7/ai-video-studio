@@ -7,7 +7,7 @@
 
 | Repository | Branch | Base → Head | Tests |
 |---|---|---|---|
-| video-production-studio | iteration-085-titles-fixes | 08d1dc9 → 82bfb02 | Server 127, UI 147 passed |
+| video-production-studio | iteration-085-titles-fixes | 08d1dc9 → 7580153 | Server 127, UI 148 passed |
 | workspace | iteration-085-titles-fixes | 75e1c70 → this commit | — |
 
 ## Summary
@@ -42,6 +42,11 @@ smaller issues are fixed.
   (the "V2 stops at the end of V1" bug). Title previews keep their player
   while dragged. Fonts load once per file and fall back to Helvetica/Arial.
   Fades last 0.4 s (at most a quarter of the title) at any frame rate.
+- Found by the user after the first commit (82bfb02): Delete with only a title
+  selected removed the clip under the playhead (the selection left titles
+  out), and Space after clicking Add title added another title (the button
+  kept the focus). Toolbar buttons and title blocks no longer take focus from
+  a click.
 - Series page: the font field is cleared after an upload; the sting search
   waits 300 ms after typing.
 
@@ -52,7 +57,7 @@ are unchanged). MCP tool definitions are unchanged at 5,443 characters.
 
 ## Verification
 
-Server pytest: 127 passed. UI lint, typecheck, 147 tests and build passed.
+Server pytest: 127 passed. UI lint, typecheck, 148 tests and build passed.
 A real batch render of a PNG and an animated place title at 25 fps took
 18.6 s in one run (about 806 MB peak); the MOV is ProRes 4444 at 25 fps with
 50 frames for 2 s, and a second call came from the cache in 0.01 s. No

@@ -256,7 +256,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] Volume in dB per clip and per track (A1 too), with the waveform following it (074: −40 to +12 dB, Web Audio above 0 dB).
 - [x] Overlay size and position on V2+ (scale and place a picture-in-picture), in the player and the OTIO export (075: presets, drag and corner in the player; the box in OTIO metadata, which Resolve does not apply).
 - [x] Remove the series opening (077, D23): the opening project, opening file, "With opening" and its export are gone; old opening projects become independent projects. The series ident (a title template and a sting added as ordinary clips) comes in phase 15.
-- [ ] UX: a visible track target (what clicking V1/V2/A2 does), automatic reload when the agent saves instead of "Refresh plan".
+- [x] UX: a visible track target (what clicking V1/V2/A2 does; 073 tooltips), automatic reload when the agent saves instead of "Refresh plan" (078: polling, load or keep the user's edits).
 
 ### Phase 15 — Titles and the series ident with Remotion (VPS, D21, D23)
 - [ ] Set up Remotion in the VPS repository (ask before installing; note the licence): one title template, rendered from the studio backend as ProRes 4444 with alpha and as a PNG; measure render time and memory on this 8 GB machine; check how the free Resolve imports both from OTIO on V2. Decide the formats from the result.

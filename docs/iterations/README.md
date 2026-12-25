@@ -116,3 +116,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 075 | 14.4 | VPS | [Overlay size and position](075-overlay-frame.md) |
 | 076 | 14.5 | UVA + VPS | [Single files and a folder dialog for project sources](076-sources.md) |
 | 077 | 14.6 | VPS | [Remove the series opening](077-no-opening.md) |
+| 078 | 14.7 | VPS | [Automatic reload instead of "Refresh plan"](078-auto-reload.md) |

@@ -110,3 +110,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 069 | 13.3 | VPS | [Empty timeline editor in the UI](069-empty-editor.md) |
 | 070 | 13.4 | VPS + workspace | [Fixes on empty timelines](070-empty-fixes.md) |
 | 071 | 13.5 | workspace | [Handoff between the user and Codex](071-handoff.md) |
+| 072 | 14.1 | VPS | [Whole files or any part](072-whole-files.md) |

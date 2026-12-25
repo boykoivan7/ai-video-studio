@@ -247,16 +247,17 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] An agent continues a plan the user started, and the user continues the agent's, checked with a real Codex turn in the Chat tab (071).
 
 ### Phase 14 — Editor improvements (VPS, from the user's notes after phase 13)
-The user's `bugs-ideas.txt` (2026-12-25). Items marked (decision) change D17 or D20 and are decided with the user first.
-- [ ] Sound of V2+ clips heard and exported like V1's; moving clips between V1 and V2+ (decision: CapCut-like linked clip audio, where Extract audio uses a free A track or a new one, D20).
-- [ ] Add whole files or any part of them (not only one detected shot) in Insert, Replace, Overwrite and Append.
+The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–078.
+- [ ] Sound of V2+ clips heard and exported like V1's, shown as the clip's linked sound (CapCut-like, agreed with the user; refines D20 in 073); moving clips between V1 and V2+; Extract audio uses a free A track or a new one.
+- [x] Add whole files or any part of them (not only one detected shot) in Insert, Replace, Overwrite and Append (072: the Length switch).
 - [ ] Project sources: add single files (phase 11's deferred item) and pick files or folders in a dialog instead of typing paths.
 - [ ] Volume in dB per clip and per track (A1 too), with the waveform following it.
 - [ ] Overlay size and position on V2+ (scale and place a picture-in-picture), in the player and the OTIO export.
-- [ ] The opening shown on the timeline with "With opening" (read-only); (decision) the opening as a cold open + a short series ident with the episode's title, which meets phase 15's titles (D17, D21).
-- [ ] UX: a visible track target (what clicking V1/V2/A2 does), automatic reload when the agent saves instead of "Refresh plan", a simpler series-opening flow.
+- [ ] Remove the series opening (077, the user's choice in 072): the opening project, opening file, "With opening" and its export go; a series ident (a title template and a sting audio file added as ordinary clips) replaces it in phase 15. Record the decision replacing D17 there.
+- [ ] UX: a visible track target (what clicking V1/V2/A2 does), automatic reload when the agent saves instead of "Refresh plan".
 
 ### Phase 15 — Titles with Remotion (VPS, D21)
+_To be rewritten in 077: there will be no opening file. The series ident is a title template in the series' style plus a sting audio file, added by "Add series ident" as ordinary clips (title on V2 over the episode's own footage, sting on a free A track); the items below that mention the opening change accordingly._
 - [ ] Set up Remotion in the VPS repository (ask before installing; note the licence): one title template, rendered from the studio backend as ProRes 4444 with alpha and as a PNG; measure render time and memory on this 8 GB machine; check how the free Resolve imports both from OTIO on V2. Decide the formats from the result.
 - [ ] Templates as React components shared by the player and the renderer: episode title first, then place and caption. The series chooses templates and their style (font from a local file, size, colours, position, start in the opening, duration, animation); a preview with `@remotion/player` on the series page over the opening file.
 - [ ] "Title in the opening" on the episode, its title by default, shown with "With opening"; the agent reads and sets it through `studio mcp` (keep tool definitions within the 5,500-character limit).

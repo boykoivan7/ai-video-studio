@@ -61,7 +61,7 @@ Analysis of the ten "new" items:
 | 6 | Dragging an overlay in the picture moves it "like a web picture" | The browser's native image/video drag starts; disable it (`draggable={false}`, prevent `dragstart`) so the box follows the pointer. | 086 |
 | 7 | Length / Shot / Whole file do nothing in most cases | The switch (072) only matters without in/out marks, and its options often give the same length. Proposal: remove it; without marks a new clip takes the shot at the monitor's playhead (a photo or a short file whole), "Add whole file" is a separate command, Replace keeps the clip's length. Agreed (D24). | 088 |
 | 8 | Trim dialog changes the clip at once | Edits should stay local to the dialog until its Save; Cancel or Esc discards them. | 088 |
-| 10 | How to style texts (size, font, animation…) | A title stores its style (colours, size, x/y, fade or none, local font), but only the series ident's style is editable (series page). The editor's title panel edits text, template, time, length and track only; place and caption styles are fixed in code; two animations. Proposal: a style per template in the series (ident, place, caption), each title may override it in the editor (size, colours, font, animation; position by dragging in the picture as overlays, 075) with "Reset to series style"; more animations as Remotion presets (slide up, scale, typewriter, one per review). The agent keeps sending text and time only. Confirm with the user. | 089 |
+| 10 | How to style texts (size, font, animation…) | A title stores its style (colours, size, x/y, fade or none, local font), but only the series ident's style is editable (series page). The editor's title panel edits text, template, time, length and track only; place and caption styles are fixed in code; two animations. Proposal: a style per template in the series (ident, place, caption), each title may override it in the editor (size, colours, font, animation; position by dragging in the picture as overlays, 075) with "Reset to series style"; more animations as Remotion presets (slide up, scale, typewriter, one per review). The agent keeps sending text and time only. Agreed, with several accent designs (D25). | 089 |
 | 9 | No audio files in the studio's media panel | `FootageDialog.tsx` keeps only video and images. List audio too and add it to the first free A track. | 088 |
 
 Proposed iterations (VPS unless noted):
@@ -74,11 +74,14 @@ Proposed iterations (VPS unless noted):
 3. **088 — Adding and trimming footage:** D24's length rule instead of the
    switch (7), audio files in the media panel
    (9), trim dialog applied only on Save (8).
-4. **089 — Text styling (10, after the user confirms):** series styles for
-   the place and caption templates beside the ident; a style section in the
-   editor's title panel (size, colours, font, animation, Reset to series
-   style); dragging a title in the picture to place it; a few more animation
-   presets shared by the preview and the renderer.
+4. **089 — Text styling (10, D25):** series styles for the place and caption
+   templates beside the ident; a style section in the editor's title panel
+   (size, colours, font, animation, design, Reset to series style); dragging
+   a title in the picture to place it; several **designs** of the accent
+   (today only a line above: add for example an underline, a side bar, a box
+   behind the text, a badge, none; agree the set with the user first) and a
+   few more animation presets, shared by the preview and the renderer. The
+   accent colour stays editable everywhere.
 5. **090 — Asset requests (UVA/VPS):** define and persist requests per
    project, compact MCP tools and HTTP endpoints, project boundaries. MCP
    definitions are at 5,443 of 5,500 characters: trim descriptions or agree
@@ -90,8 +93,8 @@ Proposed iterations (VPS unless noted):
 
 The user agreed to all proposals on 2026-12-25: recorded as **D24** in
 `vision.md` (default tracks, V1's sound inside its clips, the length rule
-without the switch). Item 10 (text styling) was added later: confirm its
-proposal at the start of 089.
+without the switch). Item 10 (text styling) was agreed later the same day
+with designs for the accent: recorded as **D25**.
 
 Read `docs/status.md`, `vision.md` section 2 decisions (D20 for tracks) and
 section 9 phase 16, then iterations 073 and 075 for overlays and 076 for

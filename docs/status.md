@@ -36,7 +36,7 @@ Phase 15 is complete (079–085). Titles have series, place and caption
 templates, editable style, a series sting and an Add series ident command.
 Export renders static PNG or animated ProRes 4444 MOV at the timeline frame
 rate, caches them and warns when text wraps or leaves the frame. 085 fixed
-the review's findings. Server tests: 127 passed. UI tests: 148 passed.
+the review's findings. Server tests: 128 passed. UI tests: 148 passed.
 
 **Manual Resolve check remains open.** Import
 `video-production-studio/server/data/remotion-check/check-png.otio` and
@@ -53,13 +53,13 @@ Analysis of the nine "new" items:
 
 | # | Item | Finding | Where |
 |---|---|---|---|
-| 1 | V1's sound inside V1 | Overlays already show their sound under the picture (073); V1 still has a separate A1 lane. Show it the same way and move A1's mute and level to the V1 head. Presentation only: OTIO keeps camera sound on A1 (D20). | 087 |
+| 1 | V1's sound inside V1 | Overlays already show their sound under the picture (073); V1 still has a separate A1 lane. Show it the same way and move A1's mute and level to the V1 head. Presentation only: OTIO keeps camera sound on A1 (D20). Agreed (D24). | 087 |
 | 2 | A single file added in Folders is not shown | Folders shows only "N added by hand" (`ProjectFoldersPage.tsx`), not the files. List them with Remove; may need an `added` filter on UVA's `/assets`. | 086 |
-| 3 | Remove click-to-target tracks | Targeting (058) confuses. Default: insert/overwrite on V1, overlay on the first free V track above V1 at the playhead, audio on the first free A track (A2+). Dropping on a lane still chooses that lane. | 087 |
+| 3 | Remove click-to-target tracks | Targeting (058) confuses. Default: insert/overwrite on V1, overlay on the first free V track above V1 at the playhead, audio on the first free A track (A2+). Dropping on a lane still chooses that lane. Agreed (D24). | 087 |
 | 4 | Black background around other aspect ratios | The canvas should be black; an overlay's letterbox should be transparent so lower tracks show (as in Resolve). Today a full-frame overlay hides lower tracks and an image gets `bg-black` (`TimelinePlayer.tsx`). | 086 |
 | 5 | V2 stops at the end of V1 | Fixed in 085: tracks after V1's end play on over black. | done |
 | 6 | Dragging an overlay in the picture moves it "like a web picture" | The browser's native image/video drag starts; disable it (`draggable={false}`, prevent `dragstart`) so the box follows the pointer. | 086 |
-| 7 | Length / Shot / Whole file do nothing in most cases | The switch (072) only matters without in/out marks, and its options often give the same length. Proposal: remove it; without marks a new clip takes the shot at the monitor's playhead (a photo or a short file whole), "Add whole file" is a separate command, Replace keeps the clip's length. Confirm with the user. | 088 |
+| 7 | Length / Shot / Whole file do nothing in most cases | The switch (072) only matters without in/out marks, and its options often give the same length. Proposal: remove it; without marks a new clip takes the shot at the monitor's playhead (a photo or a short file whole), "Add whole file" is a separate command, Replace keeps the clip's length. Agreed (D24). | 088 |
 | 8 | Trim dialog changes the clip at once | Edits should stay local to the dialog until its Save; Cancel or Esc discards them. | 088 |
 | 9 | No audio files in the studio's media panel | `FootageDialog.tsx` keeps only video and images. List audio too and add it to the first free A track. | 088 |
 
@@ -69,9 +69,9 @@ Proposed iterations (VPS unless noted):
    hand listed in Folders with Remove (2; UVA too if a filter is needed).
 2. **087 — Simpler tracks:** no click-to-target; default tracks as above (3);
    V1 clips show their own sound inside the block, A1's mute and level on the
-   V1 head (1). Record it as a refinement of D20 after the user agrees.
-3. **088 — Adding and trimming footage:** the length rule above instead of
-   the switch (7, after the user confirms), audio files in the media panel
+   V1 head (1), as D24 says.
+3. **088 — Adding and trimming footage:** D24's length rule instead of the
+   switch (7), audio files in the media panel
    (9), trim dialog applied only on Save (8).
 4. **089 — Asset requests (UVA/VPS):** define and persist requests per
    project, compact MCP tools and HTTP endpoints, project boundaries. MCP
@@ -82,13 +82,15 @@ Proposed iterations (VPS unless noted):
 7. **092 — Free stock:** propose a provider and licence tracking before adding
    an integration. Decide on local generation separately after review.
 
-Questions for the user before 087–088: agree to the default tracks and to
-V1's sound inside the block (1, 3); remove the Length switch as proposed or
-keep it only when its options differ (7).
+The user agreed to all proposals on 2026-12-25: recorded as **D24** in
+`vision.md` (default tracks, V1's sound inside its clips, the length rule
+without the switch).
 
 Read `docs/status.md`, `vision.md` section 2 decisions (D20 for tracks) and
 section 9 phase 16, then iterations 073 and 075 for overlays and 076 for
-sources. Read the repository's `CLAUDE.md`
+sources. Before testing in the browser, restart the servers
+(`./dev.sh --restart`): a Studio server older than the code dropped titles on
+save until 085 made unknown fields an error. Read the repository's `CLAUDE.md`
 before code changes. Propose the phase plan and wait for approval. Work one
 iteration at a time.
 

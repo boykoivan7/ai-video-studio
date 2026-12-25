@@ -49,7 +49,7 @@ feedback (the "new" list in the workspace's untracked `bugs-ideas.txt`,
 analysed 2026-12-25), then asset requests, free stock and the inbox. Local
 voice-over and music stay for later evaluation.
 
-Analysis of the nine "new" items:
+Analysis of the ten "new" items:
 
 | # | Item | Finding | Where |
 |---|---|---|---|
@@ -61,6 +61,7 @@ Analysis of the nine "new" items:
 | 6 | Dragging an overlay in the picture moves it "like a web picture" | The browser's native image/video drag starts; disable it (`draggable={false}`, prevent `dragstart`) so the box follows the pointer. | 086 |
 | 7 | Length / Shot / Whole file do nothing in most cases | The switch (072) only matters without in/out marks, and its options often give the same length. Proposal: remove it; without marks a new clip takes the shot at the monitor's playhead (a photo or a short file whole), "Add whole file" is a separate command, Replace keeps the clip's length. Agreed (D24). | 088 |
 | 8 | Trim dialog changes the clip at once | Edits should stay local to the dialog until its Save; Cancel or Esc discards them. | 088 |
+| 10 | How to style texts (size, font, animation…) | A title stores its style (colours, size, x/y, fade or none, local font), but only the series ident's style is editable (series page). The editor's title panel edits text, template, time, length and track only; place and caption styles are fixed in code; two animations. Proposal: a style per template in the series (ident, place, caption), each title may override it in the editor (size, colours, font, animation; position by dragging in the picture as overlays, 075) with "Reset to series style"; more animations as Remotion presets (slide up, scale, typewriter, one per review). The agent keeps sending text and time only. Confirm with the user. | 089 |
 | 9 | No audio files in the studio's media panel | `FootageDialog.tsx` keeps only video and images. List audio too and add it to the first free A track. | 088 |
 
 Proposed iterations (VPS unless noted):
@@ -73,18 +74,24 @@ Proposed iterations (VPS unless noted):
 3. **088 — Adding and trimming footage:** D24's length rule instead of the
    switch (7), audio files in the media panel
    (9), trim dialog applied only on Save (8).
-4. **089 — Asset requests (UVA/VPS):** define and persist requests per
+4. **089 — Text styling (10, after the user confirms):** series styles for
+   the place and caption templates beside the ident; a style section in the
+   editor's title panel (size, colours, font, animation, Reset to series
+   style); dragging a title in the picture to place it; a few more animation
+   presets shared by the preview and the renderer.
+5. **090 — Asset requests (UVA/VPS):** define and persist requests per
    project, compact MCP tools and HTTP endpoints, project boundaries. MCP
    definitions are at 5,443 of 5,500 characters: trim descriptions or agree
    a higher limit with the user first.
-5. **090 — Requests in the UI:** list and manage requests in the project.
-6. **091 — Inbox fulfilment:** link imported files to requests and projects.
-7. **092 — Free stock:** propose a provider and licence tracking before adding
+6. **091 — Requests in the UI:** list and manage requests in the project.
+7. **092 — Inbox fulfilment:** link imported files to requests and projects.
+8. **093 — Free stock:** propose a provider and licence tracking before adding
    an integration. Decide on local generation separately after review.
 
 The user agreed to all proposals on 2026-12-25: recorded as **D24** in
 `vision.md` (default tracks, V1's sound inside its clips, the length rule
-without the switch).
+without the switch). Item 10 (text styling) was added later: confirm its
+proposal at the start of 089.
 
 Read `docs/status.md`, `vision.md` section 2 decisions (D20 for tracks) and
 section 9 phase 16, then iterations 073 and 075 for overlays and 076 for

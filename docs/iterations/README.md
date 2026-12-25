@@ -121,3 +121,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 080 | 15.2 | VPS | [Editable timeline titles](080-timeline-titles.md) |
 | 081 | 15.3 | VPS | [Series ident style and sting](081-series-style.md) |
 | 082 | 15.4 | VPS | [Add the series ident](082-series-ident.md) |
+| 083 | 15.5 | VPS | [Render and export titles](083-title-export.md) |

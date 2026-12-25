@@ -118,3 +118,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 077 | 14.6 | VPS | [Remove the series opening](077-no-opening.md) |
 | 078 | 14.7 | VPS | [Automatic reload instead of "Refresh plan"](078-auto-reload.md) |
 | 079 | 15.1 | VPS | [Local Remotion title rendering](079-remotion.md) |
+| 080 | 15.2 | VPS | [Editable timeline titles](080-timeline-titles.md) |

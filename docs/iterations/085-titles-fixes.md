@@ -7,7 +7,7 @@
 
 | Repository | Branch | Base → Head | Tests |
 |---|---|---|---|
-| video-production-studio | iteration-085-titles-fixes | 08d1dc9 → acc13b1 | Server 129, UI 148 passed |
+| video-production-studio | iteration-085-titles-fixes | 08d1dc9 → 7cdc12f | Server 132, UI 148 passed |
 | workspace | iteration-085-titles-fixes | 75e1c70 → this commit | — |
 
 ## Summary
@@ -56,7 +56,14 @@ smaller issues are fixed.
   (an end rounded up against a rounded-down duration). With any such clip in
   the timeline, Resolve showed the stills offline. The export now keeps every
   source range inside its file: it starts the clip earlier to keep its length
-  and sync, and shortens it only when the file is shorter (acc13b1).
+  and sync, and shortens it only when the file is shorter (acc13b1). That was
+  not enough: a synthetic copy of the user's export still showed its photos
+  offline, while one differing only in clip positions did not, and video
+  clips always played. The export now renders each photo into
+  `_still_cache/` under the episodes directory (`stills.py`): H.264 tuned for
+  stills (about 2 MB for 10.7 s), or ProRes 4444 for PNG to keep
+  transparency, once per file, length and frame rate. The OTIO references
+  the clip; originals are untouched (7cdc12f).
 - Series page: the font field is cleared after an upload; the sting search
   waits 300 ms after typing.
 
@@ -67,7 +74,7 @@ are unchanged). MCP tool definitions are unchanged at 5,443 characters.
 
 ## Verification
 
-Server pytest: 129 passed. UI lint, typecheck, 148 tests and build passed.
+Server pytest: 132 passed. UI lint, typecheck, 148 tests and build passed.
 A real batch render of a PNG and an animated place title at 25 fps took
 18.6 s in one run (about 806 MB peak); the MOV is ProRes 4444 at 25 fps with
 50 frames for 2 s, and a second call came from the cache in 0.01 s. No
@@ -79,5 +86,6 @@ headless Chrome was left running.
 - The review's note that the series form sends invalid numbers was wrong:
   the browser validates the submit. Colour values are not validated on the
   server (the form uses colour pickers).
-- The title cache is never pruned.
+- The title and photo caches are never pruned.
+- Resolve playback of the photo clips needs the user's check.
 - Next: phase 16 from 086.

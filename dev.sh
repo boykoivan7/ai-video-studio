@@ -4,8 +4,10 @@
 #
 #   ./dev.sh            real Studio episodes (video-production-studio/server/data/episodes)
 #   ./dev.sh --scratch  a scratch episodes folder for saving tests
+#   ./dev.sh --restart  stop the servers already on these ports first
 #
-# A port that is already in use is left alone (its server keeps running).
+# A port that is already in use is left alone (its server keeps running),
+# with a warning when that uva or studio server is older than its code.
 # Logs: .dev-logs/{uva,studio,ui}.log
 set -eo pipefail
 
@@ -15,10 +17,17 @@ VPS="$ROOT/video-production-studio"
 LOGS="$ROOT/.dev-logs"
 mkdir -p "$LOGS"
 
-if [[ "${1:-}" == "--scratch" ]]; then
-  export STUDIO_EPISODES_DIR="$VPS/server/data/episodes-scratch"
-  mkdir -p "$STUDIO_EPISODES_DIR"
-fi
+restart=false
+for arg in "$@"; do
+  case "$arg" in
+    --scratch)
+      export STUDIO_EPISODES_DIR="$VPS/server/data/episodes-scratch"
+      mkdir -p "$STUDIO_EPISODES_DIR"
+      ;;
+    --restart) restart=true ;;
+    *) echo "Unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
 
 # The dev library's variables are exported for every server, so the chat's
 # `uva mcp` (started by studio serve through Codex) reads the same library.
@@ -44,13 +53,34 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 
-busy() { lsof -iTCP:"$1" -sTCP:LISTEN -t >/dev/null 2>&1; }
+listener() { lsof -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1; }
+
+# Warns when the server on a port started before the last change to its code:
+# it then lacks that change (iteration 070 found a studio server from before 068).
+stale() {
+  local name=$1 pid=$2 code=$3 started stamp
+  started="$(LC_ALL=C ps -o lstart= -p "$pid" | xargs)" || return 0
+  stamp="$(mktemp)"
+  touch -t "$(LC_ALL=C date -j -f '%a %b %e %T %Y' "$started" +%Y%m%d%H%M.%S)" "$stamp"
+  if [[ -n "$(find "$code" -name '*.py' -newer "$stamp" -print -quit)" ]]; then
+    echo "$name: WARNING the running server (PID $pid) is older than its code; run ./dev.sh --restart" >&2
+  fi
+  rm -f "$stamp"
+}
 
 start() {
-  local name=$1 port=$2
-  shift 2
-  if busy "$port"; then
+  local name=$1 port=$2 code=$3 pid
+  shift 3
+  pid="$(listener "$port")"
+  if [[ -n "$pid" ]] && $restart; then
+    echo "$name: stopping the server on port $port (PID $pid)"
+    kill "$pid"
+    while [[ -n "$(listener "$port")" ]]; do sleep 0.2; done
+    pid=""
+  fi
+  if [[ -n "$pid" ]]; then
     echo "$name: port $port is in use, keeping the running server"
+    [[ -n "$code" ]] && stale "$name" "$pid" "$code"
     return
   fi
   ("$@") >"$LOGS/$name.log" 2>&1 &
@@ -58,9 +88,9 @@ start() {
   echo "$name: started on port $port (log: .dev-logs/$name.log)"
 }
 
-start uva 8765 bash -c 'cd "$0" && exec uva serve' "$UVA"
-start studio 8766 bash -c 'cd "$0" && source activate.sh && exec studio serve' "$VPS/server"
-start ui 5199 bash -c 'cd "$0" && . ~/.nvm/nvm.sh && nvm use >/dev/null && exec npx vite --port 5199 --strictPort' "$VPS"
+start uva 8765 "$UVA/src" bash -c 'cd "$0" && exec uva serve' "$UVA"
+start studio 8766 "$VPS/server/src" bash -c 'cd "$0" && source activate.sh && exec studio serve' "$VPS/server"
+start ui 5199 "" bash -c 'cd "$0" && . ~/.nvm/nvm.sh && nvm use >/dev/null && exec npx vite --port 5199 --strictPort' "$VPS"
 
 echo "Library: ${database#*Database: }"
 echo "Episodes: ${STUDIO_EPISODES_DIR:-$VPS/server/data/episodes}"

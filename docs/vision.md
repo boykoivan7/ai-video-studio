@@ -234,7 +234,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 - [x] Music analysis in UVA: tempo and beat times of audio files (offline, free; library chosen at the start of the phase with the user); a compact tool for the agent; plan warnings for cuts off the beat.
 - [x] The series' opening project (a project of kind "series opening", created from the series page, at most one per series) and the opening file chosen from its videos. Its episodes are left out of the series' used footage, repeat warnings and pacing.
 - [x] "With opening" per episode (off by default); the export puts the opening file first.
-- [ ] If needed: add single files to a project by path, for candidates spread over many folders.
+- [x] If needed: add single files to a project by path, for candidates spread over many folders (done in 076).
 
 ### Phase 12 — Chat in the app (VPS, D15)
 - [x] Spike: run `codex exec` with the uva and studio MCP servers from the studio backend; stream the answer; resume a conversation.
@@ -250,7 +250,7 @@ Phases 1–2 of the original roadmap are complete: a stable core with migrations
 The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–078.
 - [x] Sound of V2+ clips heard and exported like V1's, shown as the clip's linked sound (CapCut-like, D20 refined in 073); moving clips between V1 and V2+; Extract audio uses a free A track or a new one.
 - [x] Add whole files or any part of them (not only one detected shot) in Insert, Replace, Overwrite and Append (072: the Length switch).
-- [ ] Project sources: add single files (phase 11's deferred item) and pick files or folders in a dialog instead of typing paths.
+- [x] Project sources: add single files (phase 11's deferred item) and pick files or folders in a dialog instead of typing paths (076: `POST /projects/{p}/files`, `GET /browse`).
 - [x] Volume in dB per clip and per track (A1 too), with the waveform following it (074: −40 to +12 dB, Web Audio above 0 dB).
 - [x] Overlay size and position on V2+ (scale and place a picture-in-picture), in the player and the OTIO export (075: presets, drag and corner in the player; the box in OTIO metadata, which Resolve does not apply).
 - [ ] Remove the series opening (077, the user's choice in 072): the opening project, opening file, "With opening" and its export go; a series ident (a title template and a sting audio file added as ordinary clips) replaces it in phase 15. Record the decision replacing D17 there.

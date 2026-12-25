@@ -127,3 +127,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 086 | 16.1 | UVA + VPS | [Photo overlays over lower tracks, smaller Folders fixes](086-picture-folder.md) |
 | 087 | 16.2 | VPS | [Simpler tracks](087-simple-tracks.md) |
 | 088 | 16.3 | VPS | [Add footage and trim on Save](088-add-trim.md) |
+| 089 | 16.4 | VPS | [Text styling: designs and animations](089-text-styling.md) |

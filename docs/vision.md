@@ -269,6 +269,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 
 ### Phase 16 — Filling gaps (both)
+- [ ] The user's editor feedback (2026-12-25): overlays dragged in the picture without the browser's image drag, transparent letterbox over a black canvas, files added by hand listed in Folders (086); default tracks instead of click-to-target and V1's sound inside its clips (087, D20 presentation); a clearer rule for a new clip's length, audio files in the media panel, trim applied on the dialog's Save (088).
 - [ ] Asset requests created by the agent for a project and shown in the UI.
 - [ ] Free stock providers with license and attribution tracking.
 - [ ] Record requests fulfilled through the inbox folder, with automatic linking to the request and its project.

@@ -61,6 +61,7 @@ For browser checks (used in 073–078): start `uva serve` on the dev library, a 
 
 ## Open items
 
+- PiP overlays (075) fill the frame in Resolve: the user sets Zoom and Position in the Inspector by hand (formula and preset values in `vision.md`, phase 17). Phase 17 adds markers with the ready values.
 - Codex 0.179 keeps `apply_patch` (no switch; the read-only sandbox rejects writes). After a Codex update re-check `codex features list` and one turn asking for `ls ~` (066; re-checked on 0.180 in 071: its new code-mode `exec` tool found no shell). Codex 0.180 finds MCP tools by searching and warns that `-c web_search` is deprecated (`--web-search disabled` works for `exec` and `exec resume`) (071).
 - Resolve import of an export with the opening is not checked by hand (062). Beat detection on real music (not a click track) is not checked (066).
 - Phase 11's optional item (single files in a project) is now in phase 14.

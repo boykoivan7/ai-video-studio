@@ -275,6 +275,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 ### Phase 17 — Production readiness and deeper integration
 - [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
+- [ ] PiP for Resolve without counting (asked by the user after 075): Resolve does not take an overlay's size and position from OTIO, so the user sets Zoom and Position in the Inspector by hand. Put a marker on each PiP clip in the export with the ready values ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)": Zoom = scale, X = (x + scale/2 − 0.5) × W, Y = (0.5 − (y + scale/2)) × H), and show the same values in the editor beside the Frame control. Ask the user for the Resolve timeline resolution first. With Resolve scripting (the item above) the transform could be applied directly instead.
 
 ## 10. Future ideas
 

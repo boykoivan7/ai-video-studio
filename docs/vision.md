@@ -281,9 +281,9 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [ ] Locally generated voice-over and music (later; free models only).
 
 ### Phase 17 — Production readiness and deeper integration
-- [ ] Resolve scripting integration if available, and reading the final edit back to record usage.
+- [ ] Resolve scripting integration if available (checked in 096: free Resolve has no external or Python scripting since 21.1, only Lua in the Console), and reading the final edit back to record usage.
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
-- [ ] PiP for Resolve without counting (asked by the user after 075): Resolve does not take an overlay's size and position from OTIO, so the user sets Zoom and Position in the Inspector by hand. Put a marker on each PiP clip in the export with the ready values ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)": Zoom = scale, X = (x + scale/2 − 0.5) × W, Y = (0.5 − (y + scale/2)) × H), and show the same values in the editor beside the Frame control. Ask the user for the Resolve timeline resolution first. With Resolve scripting (the item above) the transform could be applied directly instead.
+- [ ] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. Still to check in Resolve that it imports OTIO clip markers.
 
 ## 10. Future ideas
 
@@ -298,6 +298,6 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 - Which agents will actually be used, and does each support MCP well enough? Codex and Antigravity (free tiers) both run `uva mcp` (iteration 017); check each new agent. The fallback is the CLI with `--json` output and the workspace files.
 - ~~OTIO or FCPXML for the free Resolve version~~ — decided: OTIO with plain paths (D11).
-- Whether the free Resolve's scripting is usable (for example to import the timeline without clicks).
+- ~~Whether the free Resolve's scripting is usable~~ — since Resolve 21.1 external and Python scripting are Studio only; free keeps Lua in the Console (096), so timelines stay files (D11).
 - Which local vision model gives useful descriptions in reasonable time on this machine: decide in phase 6 with a benchmark.
 - How much SSD space the cache may use; a limit and eviction policy are needed.

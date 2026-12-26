@@ -128,3 +128,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 087 | 16.2 | VPS | [Simpler tracks](087-simple-tracks.md) |
 | 088 | 16.3 | VPS | [Add footage and trim on Save](088-add-trim.md) |
 | 089 | 16.4 | VPS | [Text styling: designs and animations](089-text-styling.md) |
+| 090 | 16.5 | UVA + VPS | [Asset requests](090-asset-requests.md) |

@@ -281,7 +281,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [ ] Locally generated voice-over and music (later; free models only).
 
 ### Phase 17 — Production readiness and deeper integration
-- [ ] Resolve scripting integration if available (checked in 096: free Resolve has no external or Python scripting since 21.1, only Lua in the Console), and reading the final edit back to record usage.
+- [x] Reading the final edit back to record usage (097): the OTIO exported from Resolve is imported into the episode (`POST /episodes/{id}/final`, `studio record-final`, the episode page); the episode's used clips, repeat warnings and file removal then follow the final edit. Resolve scripting: not available in free Resolve since 21.1 (checked in 096).
 - [ ] Resource limits, releases and changelog, deployment and recovery documentation.
 - [ ] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. Still to check in Resolve that it imports OTIO clip markers.
 

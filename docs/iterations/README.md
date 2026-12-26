@@ -131,3 +131,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 090 | 16.5 | UVA + VPS | [Asset requests](090-asset-requests.md) |
 | 091 | 16.6 | VPS | [Requests in the project UI](091-requests-ui.md) |
 | 092 | 16.7 | UVA + VPS | [Inbox fulfilment](092-inbox-fulfilment.md) |
+| 093 | 16.8 | UVA + VPS | [Free stock](093-free-stock.md) |

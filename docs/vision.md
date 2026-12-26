@@ -277,6 +277,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] Free stock providers with license and attribution tracking (093: Wikimedia Commons and Openverse, no API key; only CC0, public domain, CC BY and CC BY-SA; `stock_licences` stores provider, creator, licence, source and ready attribution; downloads join the project and fulfil a request; episode credits in the UI and `list_credits`).
 - [x] Record requests fulfilled through the inbox folder, with automatic linking to the request and its project (092: a folder named by the request's 8-character inbox code or full ID inside a watched inbox source).
 - [x] Stock offers inside a request in the UI (094: Find stock with a prefilled query and type filter, previews, licence and source link; Add to library downloads the file into the project and fulfils the request).
+- [x] More text effects and optional icons (095: fade is pure opacity; designs quotes, outline, glow and corner brackets; animations drop, pop, wipe, blur and letters; an optional icon before the text — location pin, dot, clock, calendar, camera, music, heart, star, flag).
 - [ ] Locally generated voice-over and music (later; free models only).
 
 ### Phase 17 — Production readiness and deeper integration

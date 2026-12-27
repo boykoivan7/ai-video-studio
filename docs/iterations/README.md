@@ -140,3 +140,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 099 | 17.4 | UVA + VPS + workspace | [Releases and recovery documentation](099-releases.md) |
 | 100 | 17.5 | VPS + workspace | [Manual Resolve checks and phase close](100-phase-close.md) |
 | 101 | 18.1 | VPS + workspace | [shadcn controls](101-shadcn-controls.md) |
+| 102 | 18.2 | VPS + workspace | [The episode's frame size](102-episode-format.md) |

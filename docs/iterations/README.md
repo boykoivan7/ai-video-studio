@@ -138,3 +138,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 097 | 17.2 | UVA + VPS | [Read the final edit back](097-final-edit.md) |
 | 098 | 17.3 | UVA + VPS | [Cache limits](098-cache-limits.md) |
 | 099 | 17.4 | UVA + VPS + workspace | [Releases and recovery documentation](099-releases.md) |
+| 100 | 17.5 | VPS + workspace | [Manual Resolve checks and phase close](100-phase-close.md) |

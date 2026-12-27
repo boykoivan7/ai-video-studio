@@ -262,7 +262,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 ### Phase 15 — Titles and the series ident with Remotion (VPS, D21, D23)
 - [x] Set up Remotion and render transparent PNG and ProRes 4444 locally (079). PNG is used for static titles and MOV for animation (083).
-- [ ] Check PNG and MOV transparency and playback in free Resolve using the 079 samples; format choice remains provisional.
+- [x] Checked PNG and MOV transparency and playback in free Resolve using the 079 samples (100): both keep transparency on V2 over V1 and the MOV plays smoothly; PNG for stills and MOV for animation stay.
 - [x] Titles on the timeline: a title is a clip on V2+ (template, text, style, at, length) like an overlay; the plan stores it, the agent sets it through `studio mcp` (template, text, time only; keep tool definitions within the 5,500-character limit), and the editor's player shows it with `@remotion/player` in sync.
 - [x] Templates as React components shared by the player and the renderer: the series ident's title first, then place and caption. The series page sets the ident template's style (font from a local file, size, colours, position, duration, animation) with a preview, and chooses the sting audio file.
 - [x] "Add series ident" in the editor (and for the agent): the title at the playhead on V2 with the episode's title as text, and the sting on a free A track, as ordinary clips.
@@ -281,10 +281,10 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [ ] Locally generated voice-over and music (later; free models only).
 
 ### Phase 17 — Production readiness and deeper integration
-- [x] Reading the final edit back to record usage (097): the OTIO exported from Resolve is imported into the episode (`POST /episodes/{id}/final`, `studio record-final`, the episode page); the episode's used clips, repeat warnings and file removal then follow the final edit. Resolve scripting: not available in free Resolve since 21.1 (checked in 096).
+- [x] Reading the final edit back to record usage (097): the OTIO exported from Resolve is imported into the episode (`POST /episodes/{id}/final`, `studio record-final`, the episode page); the episode's used clips, repeat warnings and file removal then follow the final edit. Resolve scripting: not available in free Resolve since 21.1 (checked in 096). 100: a real Resolve export was read back; the recorded edit lists picture files once and counts a photo overlay's converted clip as its library photo.
 - [x] Cache limits (098): UVA `UVA_CACHE_MAX_BYTES` (20 GB) evicts the least recently used proxies and audio in the worker (`uva cache show|prune|rebuild`); the studio prunes `_title_cache/` (2 GB) and `_still_cache/` (512 MB) after export.
 - [x] Releases and recovery documentation (099, no deployment: a local project): version `1.0.0` and tag `v1.0.0` in both repositories, `CHANGELOG.md` in both, `docs/recovery.md`, workspace README.
-- [ ] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. Still to check in Resolve that it imports OTIO clip markers.
+- [x] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. 100: the user confirmed that Resolve imports the clip markers.
 
 ## 10. Future ideas
 

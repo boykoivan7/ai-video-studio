@@ -283,7 +283,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 ### Phase 17 — Production readiness and deeper integration
 - [x] Reading the final edit back to record usage (097): the OTIO exported from Resolve is imported into the episode (`POST /episodes/{id}/final`, `studio record-final`, the episode page); the episode's used clips, repeat warnings and file removal then follow the final edit. Resolve scripting: not available in free Resolve since 21.1 (checked in 096).
 - [x] Cache limits (098): UVA `UVA_CACHE_MAX_BYTES` (20 GB) evicts the least recently used proxies and audio in the worker (`uva cache show|prune|rebuild`); the studio prunes `_title_cache/` (2 GB) and `_still_cache/` (512 MB) after export.
-- [ ] Releases and changelog, recovery documentation (no deployment: a local project).
+- [x] Releases and recovery documentation (099, no deployment: a local project): version `1.0.0` and tag `v1.0.0` in both repositories, `CHANGELOG.md` in both, `docs/recovery.md`, workspace README.
 - [ ] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. Still to check in Resolve that it imports OTIO clip markers.
 
 ## 10. Future ideas

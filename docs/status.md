@@ -2,9 +2,9 @@
 
 The handoff between chats. A new chat reads this file instead of earlier conversations or the whole iteration log. Update it at the end of every iteration; rewrite "Next phase" when a phase ends.
 
-- **Updated:** 2026-12-27, after iteration 100 (phase 17 closed).
+- **Updated:** 2026-12-27, after iteration 100 (phase 17 closed); phase 18 planned with the user, iterations not started.
 - **Done:** phases 1–15 (phase 15: 079–085); phase 16: 086–095 done (the local voice-over and music item is left for later); phase 17: 096–100 done, with the manual Resolve checks in 100. Release `v1.0.0` is tagged in UVA and VPS on the `iteration-099-releases` commits (local; nothing pushed). Everything through 066 is in `main` in all three repositories (not pushed yet); 067–078 are stacked on `iteration-078-auto-reload` in VPS and in the workspace; UVA's `iteration-076-sources` (from `main`) holds 076. Phase 6 leftovers are listed under "Open items".
-- **Next:** no phase is planned yet. Start a new chat, describe the goal, and plan the next phase with the user; open items are listed below.
+- **Next:** phase 18 (101–106, vertical video and UI order), agreed with the user on 2026-12-27; the user starts the iterations later. Begin with 101 (shadcn controls); the plan is in "Next phase" below and in `docs/vision.md` section 9.
 
 ## Where things are
 
@@ -30,39 +30,73 @@ The handoff between chats. A new chat reads this file instead of earlier convers
 
   Ask the user before downloading anything new, and delete models that lose a comparison.
 
-## Next phase: none planned (phase 17 closed in 100)
+## Next phase: 18 — Vertical video and UI order (VPS)
 
+Agreed with the user on 2026-12-27; the user starts the iterations later.
 Phase 17 is complete (096–100); local voice-over and music stay for later
 (phase 16 item). Release `v1.0.0` is tagged locally in UVA and VPS on the 099
 commits (nothing pushed); 100 adds two fixes on top in VPS
 (`iteration-100-phase-close`). Deployment is not needed (a local project).
-Free Resolve 21.1+ has no external or Python scripting (Studio only; free
-keeps Lua in the Console, per build; calling a Studio call shows an upsell
-window and breaks later calls), so the hand-off stays on OTIO with markers.
+Free Resolve 21.1+ has no external or Python scripting, so the hand-off stays
+on OTIO with markers.
 
-What the manual checks in 100 settled:
-- 079 samples in free Resolve: PNG and MOV titles keep transparency on V2
-  over V1 and the MOV plays smoothly; the format choice (PNG for stills, MOV
-  for animation) stays.
-- Resolve imports OTIO clip markers: the user found the PiP marker with the
-  ready Inspector values from 096 on the clips.
-- A real timeline exported from Resolve matches the library files through
-  `POST /episodes/{id}/final`. Resolve writes the linked audio copy of a
-  video clip as a clip on the A1 track, and a photo overlay points at its
-  converted clip in `_still_cache/…mov`. Since 100 the recorded edit leaves
-  audio tracks out, keeps each picture file once (5 clips · 3 files for the
-  user's intro, 1 title not in the library), and counts the photo as its
-  library photo.
-- Exporting a plan with a title that uses the 095 icons or designs works
-  again (Remotion now bundles JSX with the automatic runtime).
+Settled in the manual checks of 100 (still true): 079 samples keep PNG and
+MOV transparency in free Resolve and the MOV plays smoothly on V2 over V1;
+Resolve imports OTIO clip markers (the PiP values from 096); a timeline
+exported from Resolve matches the library files through
+`POST /episodes/{id}/final` (audio tracks are left out, each picture file
+once, a photo overlay counts as its library photo); title export with the
+095 icons and designs works (automatic JSX runtime).
 
-To start a new phase: the user describes the goal, write the plan as a short
-list of iterations, add it to `docs/vision.md` section 9 and rewrite this
-section.
+Phase 18, decided with the user:
+- **D26 — the frame size belongs to the episode only** (no format on the
+  series or the project): `width` and `height` in the episode, default
+  1920×1080; presets 16:9 1920×1080, 9:16 1080×1920, 1:1 1080×1080, 4:5
+  1080×1350, 16:9 4K 3840×2160, 9:16 4K 2160×3840. Frame rate stays 30 fps.
+- **D27 — UI controls come from shadcn** (`src/components/ui/`, style
+  base-nova, `components.json` already set up).
+- The Resolve manual says its Load OTIO window sets the timeline resolution
+  to the resolution specified in the OTIO file by default; the exact key it
+  reads is not known yet (check in 104 with a real export).
 
-Read `docs/status.md`, `vision.md` section 2 and section 9, and the iteration
-logs named for the next iteration. Read each repository's `CLAUDE.md` before
-code changes. Work one iteration at a time.
+Iterations:
+1. **101 — shadcn controls:** add `Select`, `Checkbox`, `ToggleGroup` to
+   `src/components/ui/`; replace the 18 native `<select>` elements (10 files:
+   `AppLayout`, `LibraryFilters` ×2, `ProjectFoldersPage`,
+   `ProjectRequestsPage`, `ProjectsPage`, `AddSelectControl`, `EpisodeEditor`
+   ×5, `EpisodePage`, `FootageDialog`, `SeriesPage` ×4 — note
+   `FootageDialog.tsx` has its own `Select` wrapper), the 3 checkboxes
+   (`AssetCard`, `QuickLook`, `ProjectRequestsPage`) and the hand-made
+   "Look in" switch (`FootagePicker.tsx`, `ScopeSwitch`); tests updated. New
+   UI in this phase uses these components.
+2. **102 — episode format (D26):** `width`, `height` in `episode.json` and
+   the API (`PATCH /episodes/{id}`); the episode page has a Format control
+   with the six presets; `get_episode` shows the size (no new tool
+   parameters; definitions stay at 7,982 of 8,000 characters).
+3. **103 — frame in the editor:** the player shows the episode's frame (black
+   around the picture, as in Resolve; `TimelinePlayer.tsx` currently hard-codes
+   `aspect-video`); overlay and title dragging use fractions of that frame;
+   title previews (`TitlePreview.tsx` is fixed at 1920×1080; also the series
+   page preview) use the Remotion Player at the frame size; title fonts and
+   spacing scale from 1080 so a vertical title is not too large.
+4. **104 — frame in the export:** titles render at the episode's width×height
+   (title renderer `index.tsx` and `cached_titles` take the size; the size is
+   in the cache key); PiP values (`export.py` `pip_values`, and the editor
+   hint in `timeline.ts`) use the episode's frame pixels; the OTIO carries the
+   frame size the way Resolve reads it (check a real export; if Resolve reads
+   none, a timeline note with the values to type).
+5. **105 — previews on the Folders page:** "Added by hand" rows in
+   `ProjectFoldersPage.tsx` show a thumbnail (`thumbnail_url`) or a kind icon
+   (video, photo, audio — `KIND_ICONS` in `AssetCard.tsx`); the "Browse…"
+   picker (`PathPicker.tsx`) on that page shows icons by kind for files
+   instead of one generic file icon. The media panel Browse and the episode
+   media picker already show thumbnails and are not part of this iteration.
+6. **106 — manual checks in Resolve (a vertical episode: frame, titles, PiP)
+   and phase close:** rewrite this section, add the results to `vision.md`.
+
+Read `docs/status.md`, `vision.md` section 2 (D26, D27) and section 9
+phase 18, and the iteration logs named for the next iteration. Read each
+repository's `CLAUDE.md` before code changes. Work one iteration at a time.
 
 Running: `./dev.sh` in the workspace; see “Running it” above. Use Node 24 for
 Remotion and the UI. `STUDIO_CHROME_PATH` can override the macOS Chrome path.

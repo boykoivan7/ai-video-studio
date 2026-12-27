@@ -136,7 +136,7 @@ Rules:
 ## 6. Storage and performance (D6)
 
 - **External HDDs** are slow at random access. Process one heavy reader per physical drive at a time, read files sequentially, and do all analysis from a local copy of the audio or proxy where possible.
-- **SSD cache** (`UVA_CACHE_DIR`) for proxies, thumbnails, keyframes, filmstrips and extracted audio. The UI plays proxies (H.264), which also solves HEVC `.MOV` files that browsers cannot play.
+- **SSD cache** (`UVA_CACHE_DIR`) for proxies, thumbnails, keyframes, filmstrips and extracted audio. The UI plays proxies (H.264), which also solves HEVC `.MOV` files that browsers cannot play. Its size is limited (`UVA_CACHE_MAX_BYTES`, 20 GB): least recently used proxies and extracted audio are evicted (098); previews and keyframes stay, so browsing works offline.
 - **Offline drives:** assets on an unplugged drive stay browsable and searchable through the cache; they are marked offline rather than missing. This is already distinguished in the scanner, which does not treat an unavailable root as a move.
 - **Scale:** episodes of up to about 1,000 source files; the library grows to tens of thousands of assets over time. SQLite with FTS5 and a local vector index is expected to be enough; measure before changing.
 - Timeline files reference original paths, so the drive must be connected when Resolve opens the project. Relinking is handled in Resolve.
@@ -282,7 +282,8 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 ### Phase 17 — Production readiness and deeper integration
 - [x] Reading the final edit back to record usage (097): the OTIO exported from Resolve is imported into the episode (`POST /episodes/{id}/final`, `studio record-final`, the episode page); the episode's used clips, repeat warnings and file removal then follow the final edit. Resolve scripting: not available in free Resolve since 21.1 (checked in 096).
-- [ ] Resource limits, releases and changelog, deployment and recovery documentation.
+- [x] Cache limits (098): UVA `UVA_CACHE_MAX_BYTES` (20 GB) evicts the least recently used proxies and audio in the worker (`uva cache show|prune|rebuild`); the studio prunes `_title_cache/` (2 GB) and `_still_cache/` (512 MB) after export.
+- [ ] Releases and changelog, recovery documentation (no deployment: a local project).
 - [ ] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. Still to check in Resolve that it imports OTIO clip markers.
 
 ## 10. Future ideas
@@ -300,4 +301,4 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - ~~OTIO or FCPXML for the free Resolve version~~ — decided: OTIO with plain paths (D11).
 - ~~Whether the free Resolve's scripting is usable~~ — since Resolve 21.1 external and Python scripting are Studio only; free keeps Lua in the Console (096), so timelines stay files (D11).
 - Which local vision model gives useful descriptions in reasonable time on this machine: decide in phase 6 with a benchmark.
-- How much SSD space the cache may use; a limit and eviction policy are needed.
+- ~~How much SSD space the cache may use; a limit and eviction policy are needed.~~ — decided in 098: 20 GB by default (`UVA_CACHE_MAX_BYTES`); least recently used proxies and audio go first.

@@ -136,3 +136,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 095 | 16.10 | VPS | [More title effects and optional icons](095-title-effects.md) |
 | 096 | 17.1 | VPS | [PiP values for Resolve](096-pip-resolve.md) |
 | 097 | 17.2 | UVA + VPS | [Read the final edit back](097-final-edit.md) |
+| 098 | 17.3 | UVA + VPS | [Cache limits](098-cache-limits.md) |

@@ -284,7 +284,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 ### Phase 17 — Production readiness and deeper integration
 - [x] Reading the final edit back to record usage (097): the OTIO exported from Resolve is imported into the episode (`POST /episodes/{id}/final`, `studio record-final`, the episode page); the episode's used clips, repeat warnings and file removal then follow the final edit. Resolve scripting: not available in free Resolve since 21.1 (checked in 096). 100: a real Resolve export was read back; the recorded edit lists picture files once and counts a photo overlay's converted clip as its library photo.
-- [x] Cache limits (098): UVA `UVA_CACHE_MAX_BYTES` (20 GB) evicts the least recently used proxies and audio in the worker (`uva cache show|prune|rebuild`); the studio prunes `_title_cache/` (2 GB) and `_still_cache/` (512 MB) after export.
+- [x] Cache limits (098): UVA `UVA_CACHE_MAX_BYTES` (20 GB) evicts the least recently used proxies and audio in the worker (`uva cache show|prune|rebuild`); the studio prunes `_title_cache/` (2 GB), `_still_cache/` (512 MB) and `_pip_cache/` (4 GB, 108) after export.
 - [x] Releases and recovery documentation (099, no deployment: a local project): version `1.0.0` and tag `v1.0.0` in both repositories, `CHANGELOG.md` in both, `docs/recovery.md`, workspace README.
 - [x] PiP for Resolve: the marker with the ready values and the same values in the editor were done in 096 ("PiP: Zoom 0.35 · X +566 · Y −319 (1080p) · X +1133 · Y −637 (4K)"); both 1080p and 4K values are given. 100: the user confirmed that Resolve imports the clip markers.
 
@@ -298,9 +298,9 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 ### Phase 19 — PiP in Resolve, then library gaps (proposed 2026-12-28)
 - [x] 107 — The PiP box takes the picture's own shape: the overlay's selection box is the picture fitted inside a `scale`-sized cell of the episode frame, so a horizontal video in a vertical frame is dragged as a band with no black edges.
-- [ ] 107b — Resolve places the PiP at the marker's values on a vertical timeline: check once; if it does not, export the PiP as a frame-sized transparent overlay file (no Inspector values at all).
-- [ ] 108 — Summaries per occasion; photos in search by meaning (EXIF date and place).
-- [ ] 109 — Quieter warnings where the brief allows repeats.
+- [x] 108 — The PiP comes as a frame-sized transparent overlay file (ProRes 4444 at the episode's size, the picture in its box, the rest clear), so Resolve needs no Inspector values and the old marker defect no longer applies.
+- [ ] 109 — Summaries per occasion; photos in search by meaning (EXIF date and place).
+- [ ] 110 — Quieter warnings where the brief allows repeats.
 
 ## 10. Future ideas
 

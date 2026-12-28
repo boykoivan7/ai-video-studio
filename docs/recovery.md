@@ -12,7 +12,7 @@ account. See also `status.md` ("Running it") for starting the apps.
 | Transcriptions | `UVA_TRANSCRIPTION_OUTPUT_DIR`, default `universal-video-analyzer/data/transcriptions/` | By transcribing again |
 | Studio data (series, projects, episodes, plans, versions, collections, final edits) | JSON files under `STUDIO_EPISODES_DIR`, default `video-production-studio/server/data/episodes/` | Not from the database; back up the folder |
 | SSD cache (proxies, previews, keyframes, extracted audio) | `UVA_CACHE_DIR`, default `universal-video-analyzer/data/cache/` | Yes, from the originals (needs their drives online) |
-| Studio render caches | `_title_cache/`, `_still_cache/` under the episodes folder | Yes, at the next export |
+| Studio render caches | `_title_cache/`, `_still_cache/`, `_pip_cache/` under the episodes folder | Yes, at the next export |
 | Models (Whisper, vision, embeddings, aesthetic) | `universal-video-analyzer/data/models/` | Download again; not in git |
 | Original media | External drives | Never touched by the tools; back them up separately |
 | Logs | UVA log directory; `STUDIO_LOG_FILE`; `.dev-logs/` from `dev.sh` | No need |
@@ -104,7 +104,7 @@ original paths, and the tools rebuild what they need from the originals.
 
   `uva cache rebuild` needs the original drives online. Until then, an
   asset whose proxy was removed has no player.
-- **Studio render caches:** `_title_cache/` and `_still_cache/` are pruned
+- **Studio render caches:** `_title_cache/`, `_still_cache/` and `_pip_cache/` are pruned
   after export to `STUDIO_TITLE_CACHE_MAX_BYTES` (2 GB) and
   `STUDIO_STILL_CACHE_MAX_BYTES` (512 MB), keeping the current export's
   files. They can be deleted at any time; the next export renders again.

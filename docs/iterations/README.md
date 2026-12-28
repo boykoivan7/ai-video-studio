@@ -143,3 +143,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 102 | 18.2 | VPS + workspace | [The episode's frame size](102-episode-format.md) |
 | 103 | 18.3 | VPS + workspace | [The frame in the editor](103-frame-in-editor.md) |
 | 104 | 18.4 | VPS + workspace | [The frame in the export](104-frame-export.md) |
+| 105 | 18.5 | VPS + workspace | [Pictures on the Folders page](105-folder-previews.md) |

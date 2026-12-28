@@ -296,6 +296,12 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] 105 — Previews on the Folders page: "Added by hand" rows show a thumbnail or a kind icon (video, photo, audio); the "Browse…" picker on that page shows icons by kind for files instead of one generic file icon.
 - [x] 106 — Manual checks in Resolve (a vertical episode: frame, titles, PiP) and phase close. Results: Resolve keeps the project's size (type 1080×1920 in the Load OTIO window; the OTIO metadata is information only); a still PNG title came in offline, so titles are always MOV now; a MOV title appears at the preview's size. **Open defect:** on a vertical timeline Resolve does not place a PiP at the marker's frame pixels (checked by hand; no formula settled) — a follow-up iteration calibrates it or exports the PiP as a composited overlay file.
 
+### Phase 19 — PiP in Resolve, then library gaps (proposed 2026-12-28)
+- [x] 107 — The PiP box takes the picture's own shape: the overlay's selection box is the picture fitted inside a `scale`-sized cell of the episode frame, so a horizontal video in a vertical frame is dragged as a band with no black edges.
+- [ ] 107b — Resolve places the PiP at the marker's values on a vertical timeline: check once; if it does not, export the PiP as a frame-sized transparent overlay file (no Inspector values at all).
+- [ ] 108 — Summaries per occasion; photos in search by meaning (EXIF date and place).
+- [ ] 109 — Quieter warnings where the brief allows repeats.
+
 ## 10. Future ideas
 
 - People recognition with user-provided labels, local free models only (D8).

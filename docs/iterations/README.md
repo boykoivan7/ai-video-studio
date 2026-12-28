@@ -145,3 +145,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 104 | 18.4 | VPS + workspace | [The frame in the export](104-frame-export.md) |
 | 105 | 18.5 | VPS + workspace | [Pictures on the Folders page](105-folder-previews.md) |
 | 106 | 18.6 | VPS + workspace | [Manual Resolve checks and phase close](106-resolve-checks.md) |
+| 107 | 19.1 | VPS + workspace | [The PiP box takes the picture's shape](107-pip-shape.md) |

@@ -299,8 +299,9 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 ### Phase 19 — PiP in Resolve, then library gaps (proposed 2026-12-28)
 - [x] 107 — The PiP box takes the picture's own shape: the overlay's selection box is the picture fitted inside a `scale`-sized cell of the episode frame, so a horizontal video in a vertical frame is dragged as a band with no black edges.
 - [x] 108 — The PiP comes as a frame-sized transparent overlay file (ProRes 4444 at the episode's size, the picture in its box, the rest clear), so Resolve needs no Inspector values and the old marker defect no longer applies.
-- [ ] 109 — Summaries per occasion; photos in search by meaning (EXIF date and place).
-- [ ] 110 — Quieter warnings where the brief allows repeats.
+- [x] 109 — Summaries per occasion: one line per day in a place, made from the files' descriptions and speech, read first by the agent (`uva occasions`, `GET /api/v1/occasions`, MCP `list_occasions`).
+- [ ] 110 — Photos: EXIF date and place, and found by search by meaning.
+- [ ] 111 — Quieter warnings where the brief allows repeats.
 
 ## 10. Future ideas
 

@@ -147,3 +147,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 106 | 18.6 | VPS + workspace | [Manual Resolve checks and phase close](106-resolve-checks.md) |
 | 107 | 19.1 | VPS + workspace | [The PiP box takes the picture's shape](107-pip-shape.md) |
 | 108 | 19.2 | VPS (server + UI) + workspace | [Overlays in part of the frame come as frame-sized files](108-pip-render.md) |
+| 109 | 19.3 | UVA + workspace | [Summaries per occasion: one day in one place](109-occasions.md) |

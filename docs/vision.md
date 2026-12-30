@@ -308,7 +308,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] 113 — Photos in search: a CLIP picture vector for photos (CLIP B/32 of the thumbnail, migration 0028), so they are ranked with shots by the `picture` signal (log 113).
 - [x] 114 — Translate Ukrainian queries to English locally before search by meaning (Opus-MT uk-en int8 ONNX, ~117 MB); search with both the original and the translation (log 114).
 - [x] 115 — Search checks and thresholds: a fixed list of queries with expected files, used to re-check search and alternative thresholds (`benchmarks/search_checks.py`, 5 visual queries, 5/5 pass; thresholds unchanged; log 115).
-- [ ] 116 — A file's summary covers every scene, not only the first.
+- [x] 116 — A file's summary covers every scene, not only the first (one short phrase per shot, joined in order with "then"; log 116).
 
 ## 10. Future ideas
 

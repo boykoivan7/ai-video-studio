@@ -154,3 +154,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 113 | 20.2 | UVA + workspace | [Photos in search: picture vector and ranking](113-photo-vector.md) |
 | 114 | 20.3 | UVA + workspace | [Translate Ukrainian search queries to English](114-query-translation.md) |
 | 115 | 20.4 | UVA + workspace | [Search checks and thresholds](115-search-checks.md) |
+| 116 | 20.5 | UVA + workspace | [A file's summary covers every scene](116-file-summary.md) |

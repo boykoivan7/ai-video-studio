@@ -301,7 +301,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] 108 — The PiP comes as a frame-sized transparent overlay file (ProRes 4444 at the episode's size, the picture in its box, the rest clear), so Resolve needs no Inspector values and the old marker defect no longer applies.
 - [x] 109 — Summaries per occasion: one line per day in a place, made from the files' descriptions and speech, read first by the agent (`uva occasions`, `GET /api/v1/occasions`, MCP `list_occasions`).
 - [x] 110 — Photos keep their EXIF date and place (ExifTool) and are found by search by meaning (E5 of the photo's description).
-- [ ] 111 — Quieter warnings where the brief allows repeats.
+- [x] 111 — Quieter warnings where the brief allows repeats: when the brief has a sentence about repeats that does not refuse them (Ukrainian or English), the repeat and better-take warnings are left out; a brief that refuses repeats ("без повтору кадрів") or says nothing keeps them.
 
 ## 10. Future ideas
 

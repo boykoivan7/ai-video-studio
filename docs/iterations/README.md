@@ -149,3 +149,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 108 | 19.2 | VPS (server + UI) + workspace | [Overlays in part of the frame come as frame-sized files](108-pip-render.md) |
 | 109 | 19.3 | UVA + workspace | [Summaries per occasion: one day in one place](109-occasions.md) |
 | 110 | 19.4 | UVA + VPS (UI) + workspace | [Photos keep their date and place, and are found by meaning](110-photo-search.md) |
+| 111 | 19.5 | VPS + workspace | [Quieter warnings where the brief allows repeats](111-quieter-warnings.md) |

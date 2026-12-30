@@ -105,3 +105,53 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 064 | 12.2 | VPS + UI | [Episode chat](064-episode-chat.md) |
 | 065 | 12.3 | VPS + UI | [Chat integration verification](065-chat-verification.md) |
 | 066 | 12.4 | VPS + workspace | [Chat tool scope and one start command](066-tool-scope.md) |
+| 067 | 13.1 | VPS | [Rename and delete episodes in Studio](067-episode-manage.md) |
+| 068 | 13.2 | VPS | [Allow empty plans in the backend](068-empty-plans.md) |
+| 069 | 13.3 | VPS | [Empty timeline editor in the UI](069-empty-editor.md) |
+| 070 | 13.4 | VPS + workspace | [Fixes on empty timelines](070-empty-fixes.md) |
+| 071 | 13.5 | workspace | [Handoff between the user and Codex](071-handoff.md) |
+| 072 | 14.1 | VPS | [Whole files or any part](072-whole-files.md) |
+| 073 | 14.2 | VPS | [Linked sound on V2+ and moving clips between tracks](073-linked-sound.md) |
+| 074 | 14.3 | VPS | [Volume in dB per clip and per track](074-volume-db.md) |
+| 075 | 14.4 | VPS | [Overlay size and position](075-overlay-frame.md) |
+| 076 | 14.5 | UVA + VPS | [Single files and a folder dialog for project sources](076-sources.md) |
+| 077 | 14.6 | VPS | [Remove the series opening](077-no-opening.md) |
+| 078 | 14.7 | VPS | [Automatic reload instead of "Refresh plan"](078-auto-reload.md) |
+| 079 | 15.1 | VPS | [Local Remotion title rendering](079-remotion.md) |
+| 080 | 15.2 | VPS | [Editable timeline titles](080-timeline-titles.md) |
+| 081 | 15.3 | VPS | [Series ident style and sting](081-series-style.md) |
+| 082 | 15.4 | VPS | [Add the series ident](082-series-ident.md) |
+| 083 | 15.5 | VPS | [Render and export titles](083-title-export.md) |
+| 084 | 15.6 | VPS | [Place and caption titles](084-place-captions.md) |
+| 085 | 15.7 | VPS | [Phase 15 review fixes](085-titles-fixes.md) |
+| 086 | 16.1 | UVA + VPS | [Photo overlays over lower tracks, smaller Folders fixes](086-picture-folder.md) |
+| 087 | 16.2 | VPS | [Simpler tracks](087-simple-tracks.md) |
+| 088 | 16.3 | VPS | [Add footage and trim on Save](088-add-trim.md) |
+| 089 | 16.4 | VPS | [Text styling: designs and animations](089-text-styling.md) |
+| 090 | 16.5 | UVA + VPS | [Asset requests](090-asset-requests.md) |
+| 091 | 16.6 | VPS | [Requests in the project UI](091-requests-ui.md) |
+| 092 | 16.7 | UVA + VPS | [Inbox fulfilment](092-inbox-fulfilment.md) |
+| 093 | 16.8 | UVA + VPS | [Free stock](093-free-stock.md) |
+| 094 | 16.9 | UVA + VPS | [Stock offers in a request](094-request-stock.md) |
+| 095 | 16.10 | VPS | [More title effects and optional icons](095-title-effects.md) |
+| 096 | 17.1 | VPS | [PiP values for Resolve](096-pip-resolve.md) |
+| 097 | 17.2 | UVA + VPS | [Read the final edit back](097-final-edit.md) |
+| 098 | 17.3 | UVA + VPS | [Cache limits](098-cache-limits.md) |
+| 099 | 17.4 | UVA + VPS + workspace | [Releases and recovery documentation](099-releases.md) |
+| 100 | 17.5 | VPS + workspace | [Manual Resolve checks and phase close](100-phase-close.md) |
+| 101 | 18.1 | VPS + workspace | [shadcn controls](101-shadcn-controls.md) |
+| 102 | 18.2 | VPS + workspace | [The episode's frame size](102-episode-format.md) |
+| 103 | 18.3 | VPS + workspace | [The frame in the editor](103-frame-in-editor.md) |
+| 104 | 18.4 | VPS + workspace | [The frame in the export](104-frame-export.md) |
+| 105 | 18.5 | VPS + workspace | [Pictures on the Folders page](105-folder-previews.md) |
+| 106 | 18.6 | VPS + workspace | [Manual Resolve checks and phase close](106-resolve-checks.md) |
+| 107 | 19.1 | VPS + workspace | [The PiP box takes the picture's shape](107-pip-shape.md) |
+| 108 | 19.2 | VPS (server + UI) + workspace | [Overlays in part of the frame come as frame-sized files](108-pip-render.md) |
+| 109 | 19.3 | UVA + workspace | [Summaries per occasion: one day in one place](109-occasions.md) |
+| 110 | 19.4 | UVA + VPS (UI) + workspace | [Photos keep their date and place, and are found by meaning](110-photo-search.md) |
+| 111 | 19.5 | VPS + workspace | [Quieter warnings where the brief allows repeats](111-quieter-warnings.md) |
+| 112 | 20.1 | VPS + workspace | [Lock a collection while it is changed](112-collection-lock.md) |
+| 113 | 20.2 | UVA + workspace | [Photos in search: picture vector and ranking](113-photo-vector.md) |
+| 114 | 20.3 | UVA + workspace | [Translate Ukrainian search queries to English](114-query-translation.md) |
+| 115 | 20.4 | UVA + workspace | [Search checks and thresholds](115-search-checks.md) |
+| 116 | 20.5 | UVA + workspace | [A file's summary covers every scene](116-file-summary.md) |

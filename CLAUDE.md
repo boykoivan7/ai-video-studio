@@ -18,7 +18,7 @@ The user writes in Ukrainian: answer in Ukrainian. Documents, code, commits and 
 - `universal-video-analyzer/` (UVA): Python library engine and HTTP API. Its own git repository and `CLAUDE.md` with technical rules.
 - `video-production-studio/`: TypeScript/React web UI, plus the Python studio backend in `server/` (episodes, edit plans, OTIO export, `studio mcp`). Its own git repository and `CLAUDE.md`.
 - `docs/status.md`: the handoff between chats (see above).
-- `docs/vision.md`: product direction, decisions (D1–D13) and the roadmap. Never reverse a recorded decision unless the user asks.
+- `docs/vision.md`: product direction, decisions (D1–D25) and the roadmap. Never reverse a recorded decision unless the user asks.
 - `docs/iterations/`: the single iteration log for all repositories (process in its `README.md`).
 
 This workspace folder is itself a git repository for the shared documents only. Commit shared documents here, and code in the project's own repository.

@@ -1,0 +1,37 @@
+----- resolved -----
+Bugs
+1) add first clip. start it and undo this. red progress line is now in the middle of timeline, it's not moving, also sound is playing, while timeline is empty
+2) second level videos have no sound. if we add video on second level. it should add sound on level 2 and so on, similar to what we have in multiple video editors
+3) we are not able to move video/img from first level to second and so on
+4) we forgot to add ability to add single file, not just folder, also we want to be able to choose file/folder from choose window, without typing whole path like right now
+5) at new timeline a added video, saved as new version, and right after this it shows me unsaved changes, save as version 2, i discard, it shows me empty timeline, but v1 has video i saved, it shows correctly after refresh
+
+Questions
+1) we have this ability to click on some V1/V2/A2/A3 and so on, but it's not changing anything, why we add it?
+2) now we split video at few parts and analyse them and when we add them to episode, we add this part fully, but i'm not sure is it possible for ai or person to add some more like whole video, 2 and half part, 3 parts, 0.5 part, i mean not just frames we splitted the video?
+3) what actually refresh plan do now, i don't underatand what to do with it, when i manually change, and when ai changes something
+4) Open opening project, find rendered video and opening file, it shows me some my video files, i have no idea, what this thing do, i have opening video project, has episod with videos, but still have no idea how to use all, it's so complicated now, and not user friendly
+
+Ideas
+1) We should be able to increase/decrease sound on videos/audio (on video if it has connected audio) like -+dB (with some chart equalizer maybe)
+2) we should have ability to change size and move items, i don't know if we need this on first level, but second and higher level of videos, images could be resized. for example i want to add part of video or image on some right bottom corner or somewhere else
+3) when we trying to add video, it addes a part of video, not full video, we need to thing how to make it better, so we can add whole or part. same things to replacing and add next after some clip
+4) When we choose with opening, this opening shoud be shown in timeline, maybe non editable but should be shown
+5) Я вважаю що однакова завставка на кожне відео вже не актуальна в сучасних реаліях. Більш доцільно шось таке робити. Cold open — 10–20 секунд (Найсильніші кадри саме цього випуску. Незвичайні місця, пригоди, несподівані ситуації, емоції. Без логотипів і довгих вступів.), Назва каналу / коротка заставка — 2–4 секунди (Однакова для всіх епізодів. Логотип, назва каналу, характерний звук або музичний акцент, але може бути різний фон), Початок історії — 15–30 секунд(Де ми, чому приїхали, що плануємо побачити. Можна почати з короткої розмови в кадрі або закадрового голосу) , Основний випуск (Повноцінна історія з розвитком, цікавими місцями, культурою, людьми, пригодами та вашими враженнями). Це не загальний стандарт але просто ідея як саме одні випуски будуть робитись. Тобто тут більше про важливість можливо стилю текстів мабуть однаковий стиль цієї затавки 2-4 сек з назвою випуску 
+6) В нас є дорожки відео і аудіо. Я думаю можливо як в CapCut зробити що відео з аудіо це одна дорожка якщо адіо окремо то це інша дорожка. Головна дорожка відео там відео магнітяться, 2+ рівень не магнітяться. екстракт аудіо ставить аудіо на вільну аудіо доріжку якщо є місце якщо нє то на нову
+
+--- end resolved ---
+
+--- new ---
+1) v2 show audio on a video line, but v1 and a1 separate, let's make audio inside v1, only separated audio should be on different line
+2) inside folders we add a single file, but after that it not visible here, please check is it a problem or no sense to add it here
+3) clicking on v1,v2, a1, a2 to select current line has no sense, let's remove this functionality, by default we add on first v1, audio on first audio line
+4) different ratio videos, images are shown with black background, but it's make no sense. It's better to have default black background for all clips, if we add vertical video here it will be without background, if video is overlay we will see something under video
+5) if v2 video is longer then v1 line, it stops on ending of v1. it's wrong
+6) moving second level framed video, audio it's pain it's moving it like web picture without moving like object
+7) we have Length (10.7 s), Shot, Whole file, they not doing anything at most cases. i don't know when to use them at all. what is lenth for. do not show button that don't do anything at this stuation
+8) trim clip, let's not make changes until we save local changes in this section modal
+9) in studio library doesn't show audio files, we can't add them directly
+10) how can we style texts, size, font, animation and so on?
+___ new
+11) png are not tranparent here

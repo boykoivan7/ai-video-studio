@@ -305,7 +305,7 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 
 ### Phase 20 — Small code tasks (proposed with the user on 2026-12-30)
 - [x] 112 — Collections are locked while one process changes them: adding, removing, moving and deleting take a non-blocking file lock; another process gets 409 and can retry.
-- [ ] 113 — Photos in search: a CLIP picture vector for photos, so they are ranked with shots and found by "looks like".
+- [x] 113 — Photos in search: a CLIP picture vector for photos (CLIP B/32 of the thumbnail, migration 0028), so they are ranked with shots by the `picture` signal (log 113).
 - [ ] 114 — Translate Ukrainian queries to English locally before search by meaning; search with both the original and the translation.
 - [ ] 115 — Search checks and thresholds: a fixed list of queries with expected files, used to re-check search and alternative thresholds.
 - [ ] 116 — A file's summary covers every scene, not only the first.

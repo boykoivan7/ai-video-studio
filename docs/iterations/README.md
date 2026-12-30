@@ -150,3 +150,4 @@ A new chat starts from `../status.md`, not from these files; open a log only whe
 | 109 | 19.3 | UVA + workspace | [Summaries per occasion: one day in one place](109-occasions.md) |
 | 110 | 19.4 | UVA + VPS (UI) + workspace | [Photos keep their date and place, and are found by meaning](110-photo-search.md) |
 | 111 | 19.5 | VPS + workspace | [Quieter warnings where the brief allows repeats](111-quieter-warnings.md) |
+| 112 | 20.1 | VPS + workspace | [Lock a collection while it is changed](112-collection-lock.md) |

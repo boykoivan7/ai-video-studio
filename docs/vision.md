@@ -303,6 +303,13 @@ The user's `bugs-ideas.txt` (2026-12-25). Planned with the user in 072: 072–07
 - [x] 110 — Photos keep their EXIF date and place (ExifTool) and are found by search by meaning (E5 of the photo's description).
 - [x] 111 — Quieter warnings where the brief allows repeats: when the brief has a sentence about repeats that does not refuse them (Ukrainian or English), the repeat and better-take warnings are left out; a brief that refuses repeats ("без повтору кадрів") or says nothing keeps them.
 
+### Phase 20 — Small code tasks (proposed with the user on 2026-12-30)
+- [x] 112 — Collections are locked while one process changes them: adding, removing, moving and deleting take a non-blocking file lock; another process gets 409 and can retry.
+- [ ] 113 — Photos in search: a CLIP picture vector for photos, so they are ranked with shots and found by "looks like".
+- [ ] 114 — Translate Ukrainian queries to English locally before search by meaning; search with both the original and the translation.
+- [ ] 115 — Search checks and thresholds: a fixed list of queries with expected files, used to re-check search and alternative thresholds.
+- [ ] 116 — A file's summary covers every scene, not only the first.
+
 ## 10. Future ideas
 
 - People recognition with user-provided labels, local free models only (D8).
